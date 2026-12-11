@@ -20,6 +20,8 @@ github.com; run scripts/fetch_synthea.sh if you want it.
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import io
 import json
 import os
@@ -30,6 +32,7 @@ import zipfile
 PYPI = "https://pypi.org/pypi/recordlinkage/json"
 WANT = ("dataset1.csv", "dataset2.csv", "dataset3.csv",
         "dataset4a.csv", "dataset4b.csv")
+MAX_WHEEL_BYTES = 32 * 1024**2
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "data", "febrl")
 
@@ -43,31 +46,42 @@ def main() -> int:
     print("locating recordlinkage on PyPI ...")
     with urllib.request.urlopen(PYPI, timeout=60) as r:
         meta = json.load(r)
-    url = None
+    url = expected_digest = None
     for f in meta["urls"]:
         if f["filename"].endswith(".whl"):
             url = f["url"]
+            expected_digest = f.get("digests", {}).get("sha256")
             break
-    if url is None:
-        print("no wheel found on PyPI", file=sys.stderr)
+    if url is None or not expected_digest:
+        print("no wheel with a SHA-256 digest found on PyPI", file=sys.stderr)
         return 1
 
     print(f"downloading {url.rsplit('/', 1)[-1]} ...")
     with urllib.request.urlopen(url, timeout=120) as r:
-        blob = r.read()
-
-    n = 0
-    with zipfile.ZipFile(io.BytesIO(blob)) as z:
-        for name in z.namelist():
-            base = os.path.basename(name)
-            if base in WANT and "febrl" in name:
-                with open(os.path.join(DATA, base), "wb") as fh:
-                    fh.write(z.read(name))
-                n += 1
-                print(f"  {base}")
-    if n != len(WANT):
-        print(f"expected {len(WANT)} files, wrote {n}", file=sys.stderr)
+        blob = r.read(MAX_WHEEL_BYTES + 1)
+    if len(blob) > MAX_WHEEL_BYTES or not hmac.compare_digest(
+        hashlib.sha256(blob).hexdigest(), expected_digest
+    ):
+        print("wheel is oversized or does not match its PyPI SHA-256", file=sys.stderr)
         return 1
+
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        selected = {}
+        for item in z.infolist():
+            base = os.path.basename(item.filename)
+            if base in WANT and "febrl" in item.filename:
+                if base in selected or item.file_size > MAX_WHEEL_BYTES:
+                    print("wheel contains duplicate or oversized dataset files", file=sys.stderr)
+                    return 1
+                selected[base] = item
+        if set(selected) != set(WANT) or sum(i.file_size for i in selected.values()) > MAX_WHEEL_BYTES:
+            print("wheel does not contain the expected, bounded dataset files", file=sys.stderr)
+            return 1
+        for base, item in selected.items():
+            with open(os.path.join(DATA, base), "wb") as fh:
+                fh.write(z.read(item))
+            print(f"  {base}")
+    n = len(selected)
     print(f"\n{n} files in {DATA}")
     print("source: Febrl (Australian National University), redistributed in "
           "the recordlinkage package under its BSD licence.")
