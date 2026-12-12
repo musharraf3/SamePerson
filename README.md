@@ -213,7 +213,7 @@ both.
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~3s
-python -m pytest tests/ -q       # 28 tests
+python -m pytest tests/ -q       # 29 tests; 6 need the fetched data
 ```
 
 `results/results.json` holds every number above.
