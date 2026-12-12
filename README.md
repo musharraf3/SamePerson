@@ -189,11 +189,14 @@ finding against my own design and it stays in.
 ## Use it on your own data
 
 ```bash
-pip install sameperson
+pip install "git+https://github.com/musharraf3/SamePerson.git"
 
 sameperson --csv records.csv --harm-ratio 50 --band 0.72 0.88
 sameperson --fhir bundle.json --blocking multi
 ```
+
+SamePerson is not on PyPI yet, so it installs straight from this repository.
+It has no runtime dependencies and needs Python 3.10 or newer.
 
 CSV columns are auto-detected, including Synthea's `patients.csv` spellings.
 
