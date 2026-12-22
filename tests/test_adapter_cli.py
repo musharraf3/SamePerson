@@ -55,7 +55,8 @@ def test_no_truth_means_no_error_counts(tmp_path, capsys):
     assert main(["--csv", _csv(tmp_path, with_truth=False)]) == 0
     out = capsys.readouterr().out
     assert "No ground truth" in out
-    assert "people who could be handed another person's record" not in out
+    assert "operating point" in out
+    assert "over-merges    " not in out
     assert "threshold      " not in out
     assert "pairs the matcher would link" in out
 
@@ -99,9 +100,9 @@ def test_fhir_old_name_is_its_own_record_for_the_same_person(tmp_path):
     assert recs[1].conditions == ["name_use:old"]
 
 
-def test_fhir_patient_link_is_ground_truth(tmp_path):
-    # Before: two Patient resources the source system had already linked
-    # counted as two people, so matching them was scored as an over-merge.
+def test_fhir_patient_link_preserves_source_relationship(tmp_path):
+    # The source assertion remains available as a positive relationship;
+    # neither it nor absent links establish a complete ground-truth partition.
     recs = from_fhir_bundle(_bundle(tmp_path, [
         _patient("a", "Khan", "Sara"), _patient("b", "Khan", "Sarah", link="a"),
         _patient("c", "Diaz", "Leo")]))
@@ -123,3 +124,55 @@ def test_truth_flag_needs_csv(capsys):
         assert e.code == 2
     else:
         raise AssertionError("expected a usage error")
+
+def test_partial_truth_does_not_turn_missing_labels_into_negative_pairs(tmp_path, capsys):
+    path = tmp_path / "partial.csv"
+    path.write_text("id,first,last,dob,truth_id\n"
+                    "a,Ana,Lee,1970-03-04,P1\n"
+                    "b,Ana,Lee,1970-03-04,P1\n"
+                    "c,Maria,Lopez,1985-11-11,\n"
+                    "d,Maria,Lopez,1985-11-11,\n")
+    assert main(["--csv", str(path), "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["ground_truth"] is False
+    assert "operating_point" not in report
+
+
+def test_fully_adjudicated_singletons_are_valid(tmp_path, capsys):
+    path = tmp_path / "singleton.csv"
+    path.write_text("id,first,last,dob,truth_id\n"
+                    "a,Ana,Lee,1970-03-04,P1\n"
+                    "b,Ana,Lee,1970-03-04,P2\n")
+    assert main(["--csv", str(path), "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["ground_truth"] is True
+    assert report["blocking"]["true_pairs"] == 0
+    assert report["blocking"]["blocking_recall"] is None
+    assert report["operating_point"]["over_merge"] == 1
+
+
+def test_fhir_positive_links_are_not_complete_adjudication(tmp_path, capsys):
+    path = _bundle(tmp_path, [_patient("a", "Khan", "Sara", old="Ali"),
+                             _patient("b", "Khan", "Sara")])
+    assert main(["--fhir", path, "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["ground_truth"] is False
+    assert "operating_point" not in report
+
+
+def test_duplicate_record_id_rejected(tmp_path, capsys):
+    path = tmp_path / "duplicate_id.csv"
+    path.write_text("id,first,last,dob,truth_id\n"
+                    "a,Ana,Lee,1970-03-04,P1\n"
+                    "a,Maria,Lopez,1985-11-11,P2\n")
+    assert main(["--csv", str(path), "--json"]) == 2
+    assert "unique" in capsys.readouterr().err
+
+def test_fhir_external_link_does_not_join_local_patient_id(tmp_path):
+    a = _patient("a", "Khan", "Sara")
+    a["link"] = [{"other": {"reference": "RelatedPerson/b"}, "type": "seealso"},
+                 {"other": {"reference": "https://example.invalid/fhir/Patient/b"},
+                  "type": "seealso"}]
+    records = from_fhir_bundle(_bundle(tmp_path, [a, _patient("b", "Diaz", "Leo")]))
+    assert records[0].person_id != records[1].person_id
+    assert not has_ground_truth(records)

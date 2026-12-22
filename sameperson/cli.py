@@ -53,10 +53,17 @@ def main(argv=None) -> int:
         print("need at least two records", file=sys.stderr)
         return 2
 
+    if len({r.record_id for r in records}) != len(records):
+        print("record IDs must be unique", file=sys.stderr)
+        return 2
+
     if not has_ground_truth(records):
         return _unlabelled_report(records, args)
 
     blk = blocking_report(records, args.blocking)
+    if not blk["true_pairs"]:
+        # Recall has no denominator on an adjudicated all-singleton input.
+        blk["blocking_recall"] = None
     labelled = label_pairs(records, score_all(records, args.blocking,
                                               args.naive))
     lost = blk["true_pairs_lost_to_blocking"]
@@ -66,20 +73,19 @@ def main(argv=None) -> int:
                        lost_to_blocking=lost)
     cond = by_condition(labelled, records, op["threshold"])
 
-    report = {"blocking": blk, "operating_point": op, "review_band": band,
+    report = {"ground_truth": True, "ground_truth_source": (
+                  "caller-provided CSV labels" if args.csv else "synthetic labels"),
+              "blocking": blk, "operating_point": op, "review_band": band,
               "by_condition": cond, "sweep": rows}
     if args.json:
         print(json.dumps(report, indent=2))
         return 0
 
-    if args.fhir:
-        print("ground truth here is only what the bundle states: name variants of one "
-              "Patient,\nand Patients joined by Patient.link. Two unlinked Patient "
-              "resources for the\nsame person count as different people, so a match "
-              "between them shows as an\nover-merge.\n")
     print(f"records {len(records)}   true pairs {blk['true_pairs']}   "
           f"candidate pairs {blk['candidate_pairs']}")
-    print(f"blocking ({args.blocking}) recall {blk['blocking_recall']:.4f}  "
+    recall = blk["blocking_recall"]
+    recall_text = f"{recall:.4f}" if recall is not None else "N/A (no true pairs)"
+    print(f"blocking ({args.blocking}) recall {recall_text}  "
           f"- {lost} true pairs never compared")
     if blk["lost_by_condition"]:
         top = list(blk["lost_by_condition"].items())[:3]
@@ -90,9 +96,9 @@ def main(argv=None) -> int:
           f"{args.harm_ratio:g} under-merges")
     print(f"  threshold      {op['threshold']:.2f}")
     print(f"  over-merges    {op['over_merge']}   "
-          f"(people who could be handed another person's record)")
+          f"(record pairs marked as matches across labelled people)")
     print(f"  under-merges   {op['under_merge']}   "
-          f"(people whose history stays split)")
+          f"(same-person record pairs not matched, including blocking losses)")
     print()
     print(f"review band {args.band[0]}-{args.band[1]}: "
           f"{band['pairs_in_band']} pairs held for a human")
@@ -110,11 +116,11 @@ def main(argv=None) -> int:
 
 
 NO_TRUTH = (
-    "No ground truth in this input: no two records are marked as the same "
-    "person.\nWithout that, over-merges and under-merges cannot be counted, so "
-    "none are shown.\nEvery match would otherwise count as an over-merge, "
-    "including the genuine\nduplicates. For a CSV, pass --truth COLUMN with the "
-    "adjudicated person id.")
+    "No ground truth covering every record in this input.\n"
+    "Over-merges and under-merges require complete adjudication; no error "
+    "counts or operating point are shown.\n"
+    "For a CSV, supply complete adjudicated person IDs with --truth COLUMN. "
+    "FHIR Patient links and name variants are source-declared positives only.")
 
 
 def _unlabelled_report(records, args) -> int:

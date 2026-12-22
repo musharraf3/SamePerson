@@ -65,17 +65,13 @@ def _iso_date(v: str) -> str:
 
 
 def has_ground_truth(records: list[Record]) -> bool:
-    """True when at least two records are marked as the same person.
+    """Complete caller-supplied labels, even when every person is unique.
 
-    A real extract usually carries no adjudicated pairs: every record is then
-    its own person, every match the scorer finds counts as an over-merge, and
-    the report would be confidently wrong. Callers check this first."""
-    seen: set[str] = set()
-    for r in records:
-        if r.person_id in seen:
-            return True
-        seen.add(r.person_id)
-    return False
+    One known duplicate is not evidence that the remaining pairs are
+    adjudicated. Missing CSV cells and ordinary FHIR bundles must not be
+    treated as known negative examples.
+    """
+    return bool(records) and all(r.truth_known for r in records)
 
 
 def from_csv(path: str, mapping: dict | None = None,
@@ -88,13 +84,12 @@ def from_csv(path: str, mapping: dict | None = None,
         for i, raw in enumerate(csv.DictReader(fh)):
             row = _normalise_header(raw)
             rid = _pick(row, m["record_id"]) or f"csv{i:06d}"
+            truth = _pick(row, m["person_id"])
             out.append(Record(
                 record_id=rid,
-                # No ground truth in a real extract. The person_id defaults to
-                # the record id, which means every record is its own person
-                # until the matcher says otherwise. Supply a truth column only
-                # if you actually have adjudicated pairs.
-                person_id=_pick(row, m["person_id"]) or rid,
+                # An opaque fallback keeps record IDs usable, not adjudicated.
+                person_id=truth or rid,
+                truth_known=bool(truth),
                 given=_pick(row, m["given"]),
                 surname=_pick(row, m["surname"]),
                 dob=_iso_date(_pick(row, m["dob"])),
@@ -134,10 +129,10 @@ def from_fhir_bundle(path: str) -> list[Record]:
     patients = [e.get("resource", {}) for e in bundle.get("entry", []) or []
                 if (e.get("resource") or {}).get("resourceType") == "Patient"]
 
-    # Patient.link joins resources for the same individual (replaced-by,
-    # replaces, refer, seealso). Treat linked resources as one person, so a
-    # duplicate the source system already adjudicated is ground truth rather
-    # than an over-merge.
+    # Preserve source-declared positive relationships, not complete truth.
+    # Only relative Patient/<id> links inside this bundle are resolvable
+    # unambiguously here; do not collapse a RelatedPerson or external id.
+    patient_ids = {p.get("id") for p in patients if p.get("id")}
     parent: dict[str, str] = {}
 
     def find(x: str) -> str:
@@ -149,8 +144,9 @@ def from_fhir_bundle(path: str) -> list[Record]:
 
     for res in patients:
         for link in res.get("link", []) or []:
-            ref = ((link.get("other") or {}).get("reference") or "").split("/")[-1]
-            if ref and res.get("id"):
+            reference = (link.get("other") or {}).get("reference") or ""
+            ref = reference.removeprefix("Patient/") if reference.startswith("Patient/") else ""
+            if ref in patient_ids and res.get("id"):
                 ra, rb = find(res["id"]), find(ref)
                 if ra != rb:
                     parent[max(ra, rb)] = min(ra, rb)
@@ -166,6 +162,9 @@ def from_fhir_bundle(path: str) -> list[Record]:
             out.append(Record(
                 record_id=f"{rid}#{j}",
                 person_id=pid,
+                # Links/name variants provide positive relationships only;
+                # absence of a link does not establish a negative pair.
+                truth_known=False,
                 given=given,
                 surname=nm.get("family", ""),
                 dob=(res.get("birthDate") or "")[:10],
