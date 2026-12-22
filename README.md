@@ -21,14 +21,13 @@ imaging, an interaction nobody sees because half the record is elsewhere.
 Passive harm, far more common, and largely invisible, because nothing on screen
 looks wrong.
 
-The standard way to pick a matching threshold is to maximise F1 or accuracy.
-Both treat one over-merge as exactly equal to one under-merge. Nobody working in
-patient safety believes that, and the symmetric number is still the one that
-gets published.
+Accuracy and F1 do not encode the relative clinical consequences of a false
+match and a missed match. Accuracy weights each error equally; F1 is not
+mathematically equivalent to minimizing equal pair-error cost.
 
-So this repo never prints a single accuracy figure. It prints both error counts,
-in people, at every threshold, plus the band where the system should not be
-deciding alone.
+So this repo reports both error counts in record pairs at every threshold,
+plus the band proposed for human review. The harm ratio is a stated trade-off
+for the benchmark, not a clinical recommendation.
 
 ## The data is not mine
 
@@ -106,14 +105,16 @@ Same matcher, same file, febrl3 arm C. Only the declared trade-off changes.
 
 | harm ratio | threshold | over-merge | under-merge |
 |---|---:|---:|---:|
-| 1 : 1 *(what F1 assumes)* | 0.62 | **10** | 143 |
+| 1 : 1 *(equal pair-error cost)* | 0.62 | **10** | 143 |
 | 1 : 10 | 0.64 | 2 | 221 |
 | 1 : 50 | 0.66 | 0 | 265 |
 | 1 : 100 | 0.66 | 0 | 265 |
 
-Optimising symmetrically puts 10 people in a position to receive someone else's
-record, to save 122 people a split history. That may well be the right call. It
-is not a call an F1 score should be making silently.
+Equal pair-error cost selects 10 wrongly matched record pairs and 143 missed
+pairs, compared with zero observed wrong pairs and 265 missed pairs at 1 : 50.
+The 122-pair difference is not a count of patients; transitive chart effects
+are reported separately below. Neither ratio establishes a clinically safe
+threshold.
 
 `--harm-ratio` makes it an argument. Whatever you set it to, it is written down,
 versioned, and arguable by someone who does not write code.
@@ -158,14 +159,14 @@ on one benchmark.
 
 ## What the threshold does once charts merge
 
-Every table above counts pairs, which is how matchers are usually scored. A
+Every error-count table above counts record pairs, which is how matchers are usually scored. A
 master patient index does not stop at pairs: if A matches B and B matches C,
 all three become one chart, whether or not A and C would ever have matched on
 their own. `sameperson/cluster.py` applies the decisions that way (union-find
 over every pair at or above the threshold) and counts the errors in the merged
 charts. Arm C, the same thresholds as above:
 
-| dataset | harm ratio | threshold | over-merge: pairs | merged charts | under-merge: pairs | merged charts | charts holding 2+ people | people in them |
+| dataset | harm ratio | threshold | wrong links (pairs) | wrong pairs after closure | missed links (pairs) | split pairs after closure | charts holding 2+ people | distinct people in them |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | febrl2 | 1 : 1 | 0.62 | 28 | **45** | 34 | 13 | 23 | **46** |
 | febrl3 | 1 : 1 | 0.62 | 10 | **37** | 143 | 53 | 3 | **7** |
@@ -175,12 +176,14 @@ charts. Arm C, the same thresholds as above:
 Merging moves both errors, in opposite directions. One wrong link pulls the
 other person's whole record set into the chart, so on febrl3 the symmetric
 threshold's 10 wrong pairs become 37 wrongly joined record pairs, across 3
-charts that put 7 people in a position to receive someone else's history. And
+charts involving 7 distinct labelled people. This is simulated exposure, not observed harm. And
 chains join records of the same person that were never compared, including
 pairs blocking discarded, so at 1 : 50 the 265 split pairs are 131 once charts
-merge. On the FEBRL files, merged charts hold 1.6 to 3.7 times as many wrongly
-joined pairs as the pair count says, and pair counts of split histories run 1.4
-to 2 times the merged-chart counts at 1 : 50.
+merge. Where the 1 : 1 pairwise false-positive count is nonzero on these FEBRL
+runs, closure amplifies it 1.6 to 3.7 times; for febrl2/febrl3/febrl3_no_id at
+1 : 50, missed pair counts run 1.4 to 2 times the split-pair counts after closure.
+A person appearing in multiple mixed charts is counted once in the distinct
+people column.
 
 Chosen on merged charts instead of pairs, the 1 : 10 operating point on febrl3
 moves from 0.64 to 0.66. Both sets of operating points are in
@@ -232,12 +235,25 @@ It has no runtime dependencies and needs Python 3.10 or newer.
 
 CSV columns are auto-detected, including Synthea's `patients.csv` spellings.
 
+Over- and under-merges require complete person-level adjudication for every
+record, not just some known duplicate pairs. If a CSV has such a column, name
+it with `--truth COLUMN` (`person_id`, `PERSON_ID` and `truth_id` are found
+without it). Blank labels or no truth column suppress error counts and the
+operating point; the report shows only proposed link counts and review-band
+volume. Fully labelled singleton populations are valid: their blocking recall
+is undefined, not zero. The supplied labels are assumed to be adjudicated; the
+tool cannot validate them.
+
 The FHIR reader does one thing worth knowing about: `Patient.name` is a list, and
 a previous name is often still present with `use="old"`. That is precisely what a
 matcher needs when a surname has changed, and precisely what a flattened CSV
 export of the same bundle drops. `from_fhir_bundle` emits one record per name
 variant under the same person id, so someone who married stays reachable under
-both.
+both. Relative `Patient/<id>` links to another patient in the same bundle preserve
+source-declared positive relationships. Neither a link nor multiple name
+variants establishes that unlinked resources represent different people.
+For that reason FHIR CLI reports are volume-only; export a separately
+adjudicated CSV for error rates.
 
 ## Run the study
 
@@ -245,7 +261,7 @@ both.
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~4s
-python -m pytest tests/ -q       # 38 tests; 7 need the fetched data
+python -m pytest tests/ -q       # 55 tests; 7 need the fetched data
 ```
 
 `results/results.json` holds every number above.

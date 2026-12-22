@@ -96,3 +96,13 @@ def test_febrl3_symmetric_threshold_once_charts_merge():
     # Pairwise at 0.62: 10 over-merges, 143 under-merges (README table).
     assert (e["over_merge"], e["under_merge"]) == (37, 53)
     assert (e["mixed_charts"], e["people_in_mixed_charts"]) == (3, 7)
+
+def test_one_person_in_two_mixed_charts_counts_once():
+    recs = _recs(("a", "p1"), ("b", "p1"), ("c", "p2"), ("d", "p3"))
+    scored = [("a", "c", 0.9), ("b", "d", 0.9), ("a", "b", 0.7)]
+    thresholds = [0.95, 0.8, 0.6]
+    expected = [chart_errors(recs, scored, t) for t in thresholds]
+    assert expected[1]["mixed_charts"] == 2
+    assert expected[1]["people_in_mixed_charts"] == 3
+    assert [x["people_in_mixed_charts"] for x in expected] == [0, 3, 3]
+    assert chart_sweep(recs, scored, thresholds) == expected

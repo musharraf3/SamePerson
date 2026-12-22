@@ -20,7 +20,7 @@ counts errors in the merged charts:
                          (blocking losses included, since they are never
                          linked directly)
   mixed_charts           charts that hold more than one person
-  people_in_mixed_charts how many people share a chart with someone else,
+  people_in_mixed_charts how many distinct people share a chart with someone else,
                          which is the count of people who could be handed
                          another person's record
 """
@@ -65,21 +65,22 @@ def chart_errors(records: list[Record], scored: list[tuple[str, str, float]],
     charts = merge(list(person), scored, threshold)
 
     linked = same = 0
-    mixed = people_mixed = records_mixed = 0
+    mixed = records_mixed = 0
+    people_mixed: set[str] = set()
     for chart in charts:
         per_person = Counter(person[r] for r in chart)
         linked += _pairs(len(chart))
         same += sum(_pairs(n) for n in per_person.values())
         if len(per_person) > 1:
             mixed += 1
-            people_mixed += len(per_person)
+            people_mixed.update(per_person)
             records_mixed += len(chart)
     return {
         "threshold": round(threshold, 3),
         "over_merge": linked - same,
         "under_merge": true_pairs - same,
         "mixed_charts": mixed,
-        "people_in_mixed_charts": people_mixed,
+        "people_in_mixed_charts": len(people_mixed),
         "records_in_mixed_charts": records_mixed,
         "largest_chart": max((len(c) for c in charts), default=0),
     }
@@ -99,7 +100,11 @@ def chart_sweep(records: list[Record], scored: list[tuple[str, str, float]],
     parent = {r: r for r in person}
     members: dict[str, Counter] = {r: Counter({person[r]: 1}) for r in person}
     size = {r: 1 for r in person}
-    linked = same = mixed = people_mixed = records_mixed = 0
+    linked = same = mixed = records_mixed = 0
+    # Each person may appear in several mixed charts while their records
+    # remain split. Track the count of mixed charts per person so that the
+    # reported number of affected people is a distinct-person count.
+    mixed_memberships: Counter[str] = Counter()
     largest = 1 if person else 0
 
     def find(x: str) -> str:
@@ -125,7 +130,10 @@ def chart_sweep(records: list[Record], scored: list[tuple[str, str, float]],
             for root in (ra, rb):
                 if is_mixed(root):
                     mixed -= 1
-                    people_mixed -= len(members[root])
+                    for pid in members[root]:
+                        mixed_memberships[pid] -= 1
+                        if mixed_memberships[pid] == 0:
+                            del mixed_memberships[pid]
                     records_mixed -= size[root]
             ca, cb = members[ra], members[rb]
             linked += size[ra] * size[rb]
@@ -137,14 +145,14 @@ def chart_sweep(records: list[Record], scored: list[tuple[str, str, float]],
             largest = max(largest, size[ra])
             if is_mixed(ra):
                 mixed += 1
-                people_mixed += len(ca)
+                mixed_memberships.update(ca.keys())
                 records_mixed += size[ra]
         out[t] = {
             "threshold": round(t, 3),
             "over_merge": linked - same,
             "under_merge": true_pairs - same,
             "mixed_charts": mixed,
-            "people_in_mixed_charts": people_mixed,
+            "people_in_mixed_charts": len(mixed_memberships),
             "records_in_mixed_charts": records_mixed,
             "largest_chart": largest,
         }

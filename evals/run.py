@@ -129,7 +129,7 @@ def main() -> int:
           f"{'under-merge':>12s}")
     for r in RATIOS:
         op = f3["operating_points"][str(r)]
-        note = "   <- what F1 assumes" if r == 1 else ""
+        note = "   <- equal pair-error cost" if r == 1 else ""
         print(f"{'1:' + str(r):>12s} {op['threshold']:10.2f} "
               f"{op['over_merge']:11d} {op['under_merge']:12d}{note}")
 
