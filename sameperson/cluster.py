@@ -1,0 +1,151 @@
+"""What a match decision does once it is applied: merged charts, not pairs.
+
+Every other number in this repo is per pair, which is how matchers are
+usually scored. A master patient index does not stop at pairs. If A matches B
+and B matches C, A, B and C become one chart, whether or not A and C would
+ever have been matched on their own. That is transitive closure, and it moves
+both errors:
+
+  over-merge grows   one wrong link can pull a whole second person, with
+                     every one of their records, into someone else's chart
+  under-merge shrinks a chain can join two records of the same person that
+                     were never compared, including pairs blocking discarded
+
+So this module merges every pair at or above the threshold (union-find), then
+counts errors in the merged charts:
+
+  over_merge             record pairs in one chart that belong to different
+                         people
+  under_merge            record pairs of one person left in different charts
+                         (blocking losses included, since they are never
+                         linked directly)
+  mixed_charts           charts that hold more than one person
+  people_in_mixed_charts how many people share a chart with someone else,
+                         which is the count of people who could be handed
+                         another person's record
+"""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+
+from .generate import Record
+
+
+def _pairs(n: int) -> int:
+    return n * (n - 1) // 2
+
+
+def merge(record_ids: list[str], scored: list[tuple[str, str, float]],
+          threshold: float) -> list[list[str]]:
+    """Charts after merging every scored pair at or above the threshold."""
+    parent = {r: r for r in record_ids}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b, s in scored:
+        if s >= threshold:
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+    charts: dict[str, list[str]] = defaultdict(list)
+    for r in record_ids:
+        charts[find(r)].append(r)
+    return sorted((sorted(c) for c in charts.values()), key=lambda c: c[0])
+
+
+def chart_errors(records: list[Record], scored: list[tuple[str, str, float]],
+                 threshold: float) -> dict:
+    person = {r.record_id: r.person_id for r in records}
+    true_pairs = sum(_pairs(n) for n in Counter(person.values()).values())
+    charts = merge(list(person), scored, threshold)
+
+    linked = same = 0
+    mixed = people_mixed = records_mixed = 0
+    for chart in charts:
+        per_person = Counter(person[r] for r in chart)
+        linked += _pairs(len(chart))
+        same += sum(_pairs(n) for n in per_person.values())
+        if len(per_person) > 1:
+            mixed += 1
+            people_mixed += len(per_person)
+            records_mixed += len(chart)
+    return {
+        "threshold": round(threshold, 3),
+        "over_merge": linked - same,
+        "under_merge": true_pairs - same,
+        "mixed_charts": mixed,
+        "people_in_mixed_charts": people_mixed,
+        "records_in_mixed_charts": records_mixed,
+        "largest_chart": max((len(c) for c in charts), default=0),
+    }
+
+
+def chart_sweep(records: list[Record], scored: list[tuple[str, str, float]],
+                thresholds) -> list[dict]:
+    """chart_errors at every threshold in one pass.
+
+    Lowering the threshold only ever adds links, so pairs are merged from the
+    highest score down and the counts are updated as charts join, instead of
+    re-merging from scratch at each threshold. Same numbers as calling
+    chart_errors per threshold (tested), several times faster.
+    """
+    person = {r.record_id: r.person_id for r in records}
+    true_pairs = sum(_pairs(n) for n in Counter(person.values()).values())
+    parent = {r: r for r in person}
+    members: dict[str, Counter] = {r: Counter({person[r]: 1}) for r in person}
+    size = {r: 1 for r in person}
+    linked = same = mixed = people_mixed = records_mixed = 0
+    largest = 1 if person else 0
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def is_mixed(root: str) -> bool:
+        return len(members[root]) > 1
+
+    links = sorted(scored, key=lambda p: -p[2])
+    out = {}
+    i = 0
+    for t in sorted(thresholds, reverse=True):
+        while i < len(links) and links[i][2] >= t:
+            ra, rb = find(links[i][0]), find(links[i][1])
+            i += 1
+            if ra == rb:
+                continue
+            if size[ra] < size[rb]:
+                ra, rb = rb, ra
+            for root in (ra, rb):
+                if is_mixed(root):
+                    mixed -= 1
+                    people_mixed -= len(members[root])
+                    records_mixed -= size[root]
+            ca, cb = members[ra], members[rb]
+            linked += size[ra] * size[rb]
+            same += sum(n * ca.get(p, 0) for p, n in cb.items())
+            ca.update(cb)
+            del members[rb]
+            parent[rb] = ra
+            size[ra] += size.pop(rb)
+            largest = max(largest, size[ra])
+            if is_mixed(ra):
+                mixed += 1
+                people_mixed += len(ca)
+                records_mixed += size[ra]
+        out[t] = {
+            "threshold": round(t, 3),
+            "over_merge": linked - same,
+            "under_merge": true_pairs - same,
+            "mixed_charts": mixed,
+            "people_in_mixed_charts": people_mixed,
+            "records_in_mixed_charts": records_mixed,
+            "largest_chart": largest,
+        }
+    return [out[t] for t in thresholds]

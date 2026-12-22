@@ -113,4 +113,4 @@ def by_condition(labelled, records: list[Record], threshold: float) -> dict:
     for t, n in total.items():
         out[t] = {"true_pairs": n, "missed": missed[t],
                   "miss_rate": round(missed[t] / n, 4) if n else 0.0}
-    return dict(sorted(out.items(), key=lambda kv: -kv[1]["miss_rate"]))
+    return dict(sorted(out.items(), key=lambda kv: (-kv[1]["miss_rate"], kv[0])))

@@ -6,6 +6,7 @@ import json
 import sys
 
 from .adapter import from_csv, from_fhir_bundle
+from .cluster import chart_errors
 from .generate import build
 from .harm import (by_condition, label_pairs, review_band, sweep,
                    threshold_for_harm_ratio)
@@ -49,8 +50,8 @@ def main(argv=None) -> int:
         return 2
 
     blk = blocking_report(records, args.blocking)
-    labelled = label_pairs(records, score_all(records, args.blocking,
-                                              args.naive))
+    scored = score_all(records, args.blocking, args.naive)
+    labelled = label_pairs(records, scored)
     lost = blk["true_pairs_lost_to_blocking"]
     rows = sweep(labelled, THRESHOLDS, lost_to_blocking=lost)
     op = threshold_for_harm_ratio(rows, args.harm_ratio)
@@ -58,8 +59,10 @@ def main(argv=None) -> int:
                        lost_to_blocking=lost)
     cond = by_condition(labelled, records, op["threshold"])
 
-    report = {"blocking": blk, "operating_point": op, "review_band": band,
-              "by_condition": cond, "sweep": rows}
+    charts = chart_errors(records, scored, op["threshold"])
+
+    report = {"blocking": blk, "operating_point": op, "merged_charts": charts,
+              "review_band": band, "by_condition": cond, "sweep": rows}
     if args.json:
         print(json.dumps(report, indent=2))
         return 0
@@ -80,6 +83,10 @@ def main(argv=None) -> int:
           f"(people who could be handed another person's record)")
     print(f"  under-merges   {op['under_merge']}   "
           f"(people whose history stays split)")
+    print(f"  once matches are applied and charts merge: "
+          f"{charts['over_merge']} wrongly joined record pairs in "
+          f"{charts['mixed_charts']} charts holding {charts['people_in_mixed_charts']} "
+          f"people; {charts['under_merge']} record pairs still split")
     print()
     print(f"review band {args.band[0]}-{args.band[1]}: "
           f"{band['pairs_in_band']} pairs held for a human")
