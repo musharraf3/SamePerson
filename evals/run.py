@@ -27,6 +27,7 @@ from sameperson.generate import build                          # noqa: E402
 from sameperson.harm import (by_condition, label_pairs,        # noqa: E402
                              review_band, sweep,
                              threshold_for_harm_ratio)
+from sameperson.cluster import chart_errors, chart_sweep      # noqa: E402
 from sameperson.score import blocking_report, score_all        # noqa: E402
 
 BAND = (0.72, 0.88)
@@ -43,16 +44,25 @@ def run_arms(records):
     res = {}
     for name, mode, naive, label in ARMS:
         blk = blocking_report(records, mode)
-        labelled = label_pairs(records, score_all(records, mode, naive))
+        scored = score_all(records, mode, naive)
+        labelled = label_pairs(records, scored)
         lost = blk["true_pairs_lost_to_blocking"]
         rows = sweep(labelled, THRESHOLDS, lost_to_blocking=lost)
+        ops = {str(r): threshold_for_harm_ratio(rows, r) for r in RATIOS}
+        chart_rows = chart_sweep(records, scored, THRESHOLDS)
         res[name] = {
             "label": label,
             "blocking": blk,
             "sweep": rows,
             "review_band": review_band(labelled, *BAND, lost_to_blocking=lost),
-            "operating_points": {str(r): threshold_for_harm_ratio(rows, r)
-                                 for r in RATIOS},
+            "operating_points": ops,
+            # The same operating points once every match is applied and
+            # charts merge transitively (sameperson/cluster.py).
+            "merged_charts_at_operating_points": {
+                r: chart_errors(records, scored, op["threshold"])
+                for r, op in ops.items()},
+            "merged_chart_operating_points": {
+                str(r): threshold_for_harm_ratio(chart_rows, r) for r in RATIOS},
             "by_condition_at_0.80": by_condition(labelled, records, 0.80),
         }
     return res
@@ -119,7 +129,7 @@ def main() -> int:
           f"{'under-merge':>12s}")
     for r in RATIOS:
         op = f3["operating_points"][str(r)]
-        note = "   <- what F1 assumes" if r == 1 else ""
+        note = "   <- equal pair-error cost" if r == 1 else ""
         print(f"{'1:' + str(r):>12s} {op['threshold']:10.2f} "
               f"{op['over_merge']:11d} {op['under_merge']:12d}{note}")
 
@@ -144,6 +154,22 @@ def main() -> int:
         print(f"{lbl:22s} {d['blocking']['blocking_recall']:16.3f} "
               f"{d['operating_points']['1']['over_merge']:10d} "
               f"{d['operating_points']['50']['under_merge']:12d}")
+
+    print("\n" + "=" * 74)
+    print("pairs vs merged charts (arm C): the same thresholds, applied")
+    print("=" * 74)
+    print(f"{'dataset':12s} {'ratio':>6s} {'thr':>5s}   {'over: pairs':>11s} "
+          f"{'charts':>7s}   {'under: pairs':>12s} {'charts':>7s}   "
+          f"{'mixed charts':>12s} {'people':>7s}")
+    for key, d in out["datasets"].items():
+        c = d["arms"]["C"]
+        for r in ("1", "50"):
+            op = c["operating_points"][r]
+            m = c["merged_charts_at_operating_points"][r]
+            print(f"{key:12s} {'1:' + r:>6s} {op['threshold']:5.2f}   "
+                  f"{op['over_merge']:11d} {m['over_merge']:7d}   "
+                  f"{op['under_merge']:12d} {m['under_merge']:7d}   "
+                  f"{m['mixed_charts']:12d} {m['people_in_mixed_charts']:7d}")
 
     print(f"\nruntime {out['runtime_seconds']}s")
     return 0

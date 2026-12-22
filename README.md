@@ -21,14 +21,13 @@ imaging, an interaction nobody sees because half the record is elsewhere.
 Passive harm, far more common, and largely invisible, because nothing on screen
 looks wrong.
 
-The standard way to pick a matching threshold is to maximise F1 or accuracy.
-Both treat one over-merge as exactly equal to one under-merge. Nobody working in
-patient safety believes that, and the symmetric number is still the one that
-gets published.
+Accuracy and F1 do not encode the relative clinical consequences of a false
+match and a missed match. Accuracy weights each error equally; F1 is not
+mathematically equivalent to minimizing equal pair-error cost.
 
-So this repo never prints a single accuracy figure. It prints both error counts,
-in people, at every threshold, plus the band where the system should not be
-deciding alone.
+So this repo reports both error counts in record pairs at every threshold,
+plus the band proposed for human review. The harm ratio is a stated trade-off
+for the benchmark, not a clinical recommendation.
 
 ## The data is not mine
 
@@ -106,14 +105,16 @@ Same matcher, same file, febrl3 arm C. Only the declared trade-off changes.
 
 | harm ratio | threshold | over-merge | under-merge |
 |---|---:|---:|---:|
-| 1 : 1 *(what F1 assumes)* | 0.62 | **10** | 143 |
+| 1 : 1 *(equal pair-error cost)* | 0.62 | **10** | 143 |
 | 1 : 10 | 0.64 | 2 | 221 |
 | 1 : 50 | 0.66 | 0 | 265 |
 | 1 : 100 | 0.66 | 0 | 265 |
 
-Optimising symmetrically puts 10 people in a position to receive someone else's
-record, to save 122 people a split history. That may well be the right call. It
-is not a call an F1 score should be making silently.
+Equal pair-error cost selects 10 wrongly matched record pairs and 143 missed
+pairs, compared with zero observed wrong pairs and 265 missed pairs at 1 : 50.
+The 122-pair difference is not a count of patients; transitive chart effects
+are reported separately below. Neither ratio establishes a clinically safe
+threshold.
 
 `--harm-ratio` makes it an argument. Whatever you set it to, it is written down,
 versioned, and arguable by someone who does not write code.
@@ -155,6 +156,40 @@ mine to adjudicate.
 What is measurable is the cost of *not* having one, and that number belongs
 inside the argument rather than outside it. The table above is one estimate of it
 on one benchmark.
+
+## What the threshold does once charts merge
+
+Every error-count table above counts record pairs, which is how matchers are usually scored. A
+master patient index does not stop at pairs: if A matches B and B matches C,
+all three become one chart, whether or not A and C would ever have matched on
+their own. `sameperson/cluster.py` applies the decisions that way (union-find
+over every pair at or above the threshold) and counts the errors in the merged
+charts. Arm C, the same thresholds as above:
+
+| dataset | harm ratio | threshold | wrong links (pairs) | wrong pairs after closure | missed links (pairs) | split pairs after closure | charts holding 2+ people | distinct people in them |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| febrl2 | 1 : 1 | 0.62 | 28 | **45** | 34 | 13 | 23 | **46** |
+| febrl3 | 1 : 1 | 0.62 | 10 | **37** | 143 | 53 | 3 | **7** |
+| febrl3 | 1 : 50 | 0.66 | 0 | 0 | 265 | **131** | 0 | 0 |
+| febrl3, no identifier | 1 : 1 | 0.64 | 32 | **96** | 613 | 454 | 9 | **19** |
+
+Merging moves both errors, in opposite directions. One wrong link pulls the
+other person's whole record set into the chart, so on febrl3 the symmetric
+threshold's 10 wrong pairs become 37 wrongly joined record pairs, across 3
+charts involving 7 distinct labelled people. This is simulated exposure, not observed harm. And
+chains join records of the same person that were never compared, including
+pairs blocking discarded, so at 1 : 50 the 265 split pairs are 131 once charts
+merge. Where the 1 : 1 pairwise false-positive count is nonzero on these FEBRL
+runs, closure amplifies it 1.6 to 3.7 times; for febrl2/febrl3/febrl3_no_id at
+1 : 50, missed pair counts run 1.4 to 2 times the split-pair counts after closure.
+A person appearing in multiple mixed charts is counted once in the distinct
+people column.
+
+Chosen on merged charts instead of pairs, the 1 : 10 operating point on febrl3
+moves from 0.64 to 0.66. Both sets of operating points are in
+`results/results.json` (`merged_charts_at_operating_points`,
+`merged_chart_operating_points`), and the command line prints the merged-chart
+counts under the pair counts.
 
 ## Who the failures land on
 
@@ -225,8 +260,8 @@ adjudicated CSV for error rates.
 ```bash
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
-python evals/run.py              # ~3s
-python -m pytest tests/ -q       # 29 tests; 6 need the fetched data
+python evals/run.py              # ~4s
+python -m pytest tests/ -q       # 55 tests; 7 need the fetched data
 ```
 
 `results/results.json` holds every number above.
@@ -241,9 +276,12 @@ transfer; the exact rates should not be read as US rates.
 duplicates per person with several corrupted fields each. That is a stress test,
 not a population estimate.
 
-**Pairs are not clustered.** Decisions are reported per pair, so a person with
-three records counts as three pairs. Clustering is where transitivity bugs live
-and it is not implemented here.
+**Merging is plain transitive closure.** The merged-chart counts above link
+everything at or above the threshold, which is the simplest way an MPI applies
+decisions and the one where one bad link does the most damage. Production
+systems often add guards (no merge when two records in the same chart disagree
+on an identifier, review when a chart grows past a size); those are not
+modelled, so read the merged-chart over-merges as the unguarded case.
 
 **The field weights are mine.** Arrived at by judgement, not trained on labelled
 pairs. HL7's Identity Matching IG supplies the field set and the idea of graded

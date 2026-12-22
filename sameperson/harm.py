@@ -1,4 +1,4 @@
-"""The contribution: report the two errors separately, in people, and refuse
+"""The contribution: report the two errors separately, in record pairs, and refuse
 to collapse them into one number.
 
 A matcher makes two mistakes and they are not the same mistake.
@@ -11,10 +11,9 @@ A matcher makes two mistakes and they are not the same mistake.
                imaging, an interaction nobody sees. Passive harm, extremely
                common, and largely invisible because nothing looks wrong.
 
-Standard practice picks the threshold that maximises F1 or accuracy. Both
-treat one over-merge as exactly equal to one under-merge. Nobody working in
-clinical safety believes that, and yet the number that gets published is
-almost always the one that assumes it.
+Standard practice often picks a threshold maximising F1 or accuracy.
+Neither metric specifies clinical consequences; equal pair-error cost is not
+the same objective as F1.
 
 So this module never prints a single accuracy figure. It prints both error
 counts at every threshold, the size of the band where the system should not
@@ -113,4 +112,4 @@ def by_condition(labelled, records: list[Record], threshold: float) -> dict:
     for t, n in total.items():
         out[t] = {"true_pairs": n, "missed": missed[t],
                   "miss_rate": round(missed[t] / n, 4) if n else 0.0}
-    return dict(sorted(out.items(), key=lambda kv: -kv[1]["miss_rate"]))
+    return dict(sorted(out.items(), key=lambda kv: (-kv[1]["miss_rate"], kv[0])))

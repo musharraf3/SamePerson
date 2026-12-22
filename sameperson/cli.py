@@ -6,6 +6,7 @@ import json
 import sys
 
 from .adapter import from_csv, from_fhir_bundle, has_ground_truth
+from .cluster import chart_errors
 from .generate import build
 from .harm import (by_condition, label_pairs, review_band, sweep,
                    threshold_for_harm_ratio)
@@ -64,8 +65,8 @@ def main(argv=None) -> int:
     if not blk["true_pairs"]:
         # Recall has no denominator on an adjudicated all-singleton input.
         blk["blocking_recall"] = None
-    labelled = label_pairs(records, score_all(records, args.blocking,
-                                              args.naive))
+    scored = score_all(records, args.blocking, args.naive)
+    labelled = label_pairs(records, scored)
     lost = blk["true_pairs_lost_to_blocking"]
     rows = sweep(labelled, THRESHOLDS, lost_to_blocking=lost)
     op = threshold_for_harm_ratio(rows, args.harm_ratio)
@@ -73,9 +74,11 @@ def main(argv=None) -> int:
                        lost_to_blocking=lost)
     cond = by_condition(labelled, records, op["threshold"])
 
+    charts = chart_errors(records, scored, op["threshold"])
     report = {"ground_truth": True, "ground_truth_source": (
                   "caller-provided CSV labels" if args.csv else "synthetic labels"),
-              "blocking": blk, "operating_point": op, "review_band": band,
+              "blocking": blk, "operating_point": op, "merged_charts": charts,
+              "review_band": band,
               "by_condition": cond, "sweep": rows}
     if args.json:
         print(json.dumps(report, indent=2))
@@ -99,6 +102,11 @@ def main(argv=None) -> int:
           f"(record pairs marked as matches across labelled people)")
     print(f"  under-merges   {op['under_merge']}   "
           f"(same-person record pairs not matched, including blocking losses)")
+    print(f"  once matches are applied and charts merge: "
+          f"{charts['over_merge']} wrongly joined record pairs in "
+          f"{charts['mixed_charts']} mixed charts involving "
+          f"{charts['people_in_mixed_charts']} distinct labelled people; "
+          f"{charts['under_merge']} record pairs still split")
     print()
     print(f"review band {args.band[0]}-{args.band[1]}: "
           f"{band['pairs_in_band']} pairs held for a human")

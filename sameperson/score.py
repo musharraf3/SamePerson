@@ -188,5 +188,5 @@ def blocking_report(records: list[Record], mode: str = "multi") -> dict:
         "blocking_recall": (len(true_pairs & reachable) / len(true_pairs))
         if true_pairs else 0.0,
         "lost_by_condition": dict(sorted(lost_conditions.items(),
-                                         key=lambda kv: -kv[1])),
+                                         key=lambda kv: (-kv[1], kv[0]))),
     }

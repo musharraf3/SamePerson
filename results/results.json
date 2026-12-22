@@ -28,11 +28,11 @@
               "identifier_changed": 16,
               "dob_missing": 15,
               "surname_missing": 6,
+              "city_missing": 2,
               "state_changed": 2,
               "state_missing": 2,
-              "city_missing": 2,
-              "state_added": 1,
-              "given_missing": 1
+              "given_missing": 1,
+              "state_added": 1
             }
           },
           "sweep": [
@@ -236,15 +236,99 @@
               "under_merge_scored_only": 8
             }
           },
-          "by_condition_at_0.80": {
-            "identifier_changed": {
-              "true_pairs": 34,
-              "missed": 34,
-              "miss_rate": 1.0
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
             },
+            "10": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 173,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 173,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 173,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 173,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 173,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 4,
               "missed": 4,
+              "miss_rate": 1.0
+            },
+            "identifier_changed": {
+              "true_pairs": 34,
+              "missed": 34,
               "miss_rate": 1.0
             },
             "surname_changed": {
@@ -292,11 +376,6 @@
               "missed": 1,
               "miss_rate": 0.0625
             },
-            "identical_copy": {
-              "true_pairs": 31,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
             "address_missing": {
               "true_pairs": 1,
               "missed": 0,
@@ -304,6 +383,11 @@
             },
             "given_added": {
               "true_pairs": 1,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "identical_copy": {
+              "true_pairs": 31,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -328,11 +412,11 @@
               "identifier_changed": 16,
               "dob_missing": 15,
               "surname_missing": 6,
+              "city_missing": 2,
               "state_changed": 2,
               "state_missing": 2,
-              "city_missing": 2,
-              "state_added": 1,
-              "given_missing": 1
+              "given_missing": 1,
+              "state_added": 1
             }
           },
           "sweep": [
@@ -536,6 +620,90 @@
               "under_merge_scored_only": 0
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 165,
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 165,
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 165,
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 165,
+              "threshold": 0.58,
+              "over_merge": 0,
+              "under_merge": 165,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
           "by_condition_at_0.80": {
             "state_missing": {
               "true_pairs": 2,
@@ -577,8 +745,18 @@
               "missed": 2,
               "miss_rate": 0.012
             },
-            "surname_changed": {
-              "true_pairs": 52,
+            "address_missing": {
+              "true_pairs": 1,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "city_missing": {
+              "true_pairs": 4,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "given_added": {
+              "true_pairs": 1,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -592,18 +770,8 @@
               "missed": 0,
               "miss_rate": 0.0
             },
-            "city_missing": {
-              "true_pairs": 4,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "address_missing": {
-              "true_pairs": 1,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "given_added": {
-              "true_pairs": 1,
+            "surname_changed": {
+              "true_pairs": 52,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -619,9 +787,9 @@
             "true_pairs_lost_to_blocking": 1,
             "blocking_recall": 0.998,
             "lost_by_condition": {
-              "surname_changed": 1,
+              "dob_changed": 1,
               "identifier_changed": 1,
-              "dob_changed": 1
+              "surname_changed": 1
             }
           },
           "sweep": [
@@ -825,6 +993,90 @@
               "under_merge_scored_only": 2
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 3,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 3,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 3,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 3,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 3,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
           "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 29,
@@ -876,8 +1128,28 @@
               "missed": 14,
               "miss_rate": 0.1029
             },
+            "address_missing": {
+              "true_pairs": 1,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "city_missing": {
+              "true_pairs": 6,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "given_added": {
+              "true_pairs": 1,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
             "identical_copy": {
               "true_pairs": 31,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "state_added": {
+              "true_pairs": 1,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -888,26 +1160,6 @@
             },
             "surname_missing": {
               "true_pairs": 6,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "city_missing": {
-              "true_pairs": 6,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "state_added": {
-              "true_pairs": 1,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "address_missing": {
-              "true_pairs": 1,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "given_added": {
-              "true_pairs": 1,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -949,8 +1201,8 @@
               "city_missing": 16,
               "state_missing": 12,
               "dob_added": 6,
-              "surname_added": 3,
               "city_added": 3,
+              "surname_added": 3,
               "address_missing": 1
             }
           },
@@ -1155,15 +1407,99 @@
               "under_merge_scored_only": 67
             }
           },
-          "by_condition_at_0.80": {
-            "identifier_changed": {
-              "true_pairs": 159,
-              "missed": 159,
-              "miss_rate": 1.0
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
             },
+            "10": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 738,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 738,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 738,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 738,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 738,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 25,
               "missed": 25,
+              "miss_rate": 1.0
+            },
+            "identifier_changed": {
+              "true_pairs": 159,
+              "missed": 159,
               "miss_rate": 1.0
             },
             "state_added": {
@@ -1211,14 +1547,14 @@
               "missed": 14,
               "miss_rate": 0.2857
             },
-            "city_missing": {
-              "true_pairs": 24,
-              "missed": 6,
-              "miss_rate": 0.25
-            },
             "address_missing": {
               "true_pairs": 4,
               "missed": 1,
+              "miss_rate": 0.25
+            },
+            "city_missing": {
+              "true_pairs": 24,
+              "missed": 6,
               "miss_rate": 0.25
             },
             "identical_copy": {
@@ -1258,8 +1594,8 @@
               "city_missing": 16,
               "state_missing": 12,
               "dob_added": 6,
-              "surname_added": 3,
               "city_added": 3,
+              "surname_added": 3,
               "address_missing": 1
             }
           },
@@ -1464,6 +1800,90 @@
               "under_merge_scored_only": 1
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 705,
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 705,
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 705,
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 705,
+              "threshold": 0.64,
+              "over_merge": 0,
+              "under_merge": 705,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "identifier_changed": {
               "true_pairs": 159,
@@ -1505,23 +1925,13 @@
               "missed": 4,
               "miss_rate": 0.0137
             },
+            "address_missing": {
+              "true_pairs": 4,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
             "city_missing": {
               "true_pairs": 24,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "identical_copy": {
-              "true_pairs": 169,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "given_missing": {
-              "true_pairs": 33,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "state_missing": {
-              "true_pairs": 16,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -1530,13 +1940,23 @@
               "missed": 0,
               "miss_rate": 0.0
             },
-            "address_missing": {
-              "true_pairs": 4,
+            "given_missing": {
+              "true_pairs": 33,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "identical_copy": {
+              "true_pairs": 169,
               "missed": 0,
               "miss_rate": 0.0
             },
             "state_added": {
               "true_pairs": 1,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "state_missing": {
+              "true_pairs": 16,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -1553,17 +1973,17 @@
             "blocking_recall": 0.9922440537745605,
             "lost_by_condition": {
               "identifier_changed": 15,
-              "given_changed": 12,
               "dob_changed": 12,
-              "surname_changed": 10,
+              "given_changed": 12,
               "address_changed": 10,
+              "surname_changed": 10,
               "city_changed": 7,
               "postal_changed": 4,
               "dob_missing": 2,
-              "surname_missing": 1,
-              "state_changed": 1,
               "dob_added": 1,
-              "identical_copy": 1
+              "identical_copy": 1,
+              "state_changed": 1,
+              "surname_missing": 1
             }
           },
           "sweep": [
@@ -1767,6 +2187,90 @@
               "under_merge_scored_only": 100
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.62,
+              "over_merge": 45,
+              "under_merge": 13,
+              "mixed_charts": 23,
+              "people_in_mixed_charts": 46,
+              "records_in_mixed_charts": 59,
+              "largest_chart": 8
+            },
+            "10": {
+              "threshold": 0.68,
+              "over_merge": 16,
+              "under_merge": 28,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 8,
+              "largest_chart": 8
+            },
+            "50": {
+              "threshold": 0.72,
+              "over_merge": 0,
+              "under_merge": 63,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.72,
+              "over_merge": 0,
+              "under_merge": 63,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 42,
+              "threshold": 0.66,
+              "over_merge": 19,
+              "under_merge": 23,
+              "mixed_charts": 4,
+              "people_in_mixed_charts": 8,
+              "records_in_mixed_charts": 14,
+              "largest_chart": 8
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 63,
+              "threshold": 0.72,
+              "over_merge": 0,
+              "under_merge": 63,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 63,
+              "threshold": 0.72,
+              "over_merge": 0,
+              "under_merge": 63,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 63,
+              "threshold": 0.72,
+              "over_merge": 0,
+              "under_merge": 63,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 167,
@@ -1848,8 +2352,8 @@
               "missed": 10,
               "miss_rate": 0.0469
             },
-            "given_added": {
-              "true_pairs": 1,
+            "address_missing": {
+              "true_pairs": 5,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -1858,8 +2362,8 @@
               "missed": 0,
               "miss_rate": 0.0
             },
-            "address_missing": {
-              "true_pairs": 5,
+            "given_added": {
+              "true_pairs": 1,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -2113,15 +2617,99 @@
               "under_merge_scored_only": 227
             }
           },
-          "by_condition_at_0.80": {
-            "identifier_changed": {
-              "true_pairs": 610,
-              "missed": 610,
-              "miss_rate": 1.0
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
             },
+            "10": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 2643,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 2643,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 2643,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 2643,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2643,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 101,
               "missed": 101,
+              "miss_rate": 1.0
+            },
+            "identifier_changed": {
+              "true_pairs": 610,
+              "missed": 610,
               "miss_rate": 1.0
             },
             "surname_changed": {
@@ -2423,6 +3011,90 @@
               "under_merge_scored_only": 11
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.62,
+              "over_merge": 1,
+              "under_merge": 2526,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 2,
+              "largest_chart": 6
+            },
+            "10": {
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 2527,
+              "threshold": 0.62,
+              "over_merge": 1,
+              "under_merge": 2526,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 2,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 2529,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 2529,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 2529,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 2529,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 101,
@@ -2479,13 +3151,8 @@
               "missed": 1,
               "miss_rate": 0.0156
             },
-            "identical_copy": {
-              "true_pairs": 436,
-              "missed": 0,
-              "miss_rate": 0.0
-            },
-            "given_added": {
-              "true_pairs": 19,
+            "address_missing": {
+              "true_pairs": 6,
               "missed": 0,
               "miss_rate": 0.0
             },
@@ -2494,8 +3161,13 @@
               "missed": 0,
               "miss_rate": 0.0
             },
-            "address_missing": {
-              "true_pairs": 6,
+            "given_added": {
+              "true_pairs": 19,
+              "missed": 0,
+              "miss_rate": 0.0
+            },
+            "identical_copy": {
+              "true_pairs": 436,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -2520,9 +3192,9 @@
               "city_changed": 18,
               "state_changed": 4,
               "identical_copy": 3,
-              "given_missing": 1,
               "city_missing": 1,
-              "dob_missing": 1
+              "dob_missing": 1,
+              "given_missing": 1
             }
           },
           "sweep": [
@@ -2724,6 +3396,90 @@
               "over_merge": 0,
               "under_merge": 265,
               "under_merge_scored_only": 222
+            }
+          },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.62,
+              "over_merge": 37,
+              "under_merge": 53,
+              "mixed_charts": 3,
+              "people_in_mixed_charts": 7,
+              "records_in_mixed_charts": 18,
+              "largest_chart": 11
+            },
+            "10": {
+              "threshold": 0.64,
+              "over_merge": 5,
+              "under_merge": 93,
+              "mixed_charts": 2,
+              "people_in_mixed_charts": 4,
+              "records_in_mixed_charts": 6,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 131,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 131,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 90,
+              "threshold": 0.62,
+              "over_merge": 37,
+              "under_merge": 53,
+              "mixed_charts": 3,
+              "people_in_mixed_charts": 7,
+              "records_in_mixed_charts": 18,
+              "largest_chart": 11
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 131,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 131,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 131,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 131,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 131,
+              "threshold": 0.66,
+              "over_merge": 0,
+              "under_merge": 131,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
             }
           },
           "by_condition_at_0.80": {
@@ -3066,6 +3822,90 @@
               "under_merge_scored_only": 241
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 2652,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 2652,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 2652,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 2652,
+              "threshold": 0.5,
+              "over_merge": 0,
+              "under_merge": 2652,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 101,
@@ -3370,6 +4210,90 @@
               "under_merge_scored_only": 34
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.66,
+              "over_merge": 1,
+              "under_merge": 2534,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 2,
+              "largest_chart": 6
+            },
+            "10": {
+              "threshold": 0.66,
+              "over_merge": 1,
+              "under_merge": 2534,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 2,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 2538,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 2538,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 2535,
+              "threshold": 0.66,
+              "over_merge": 1,
+              "under_merge": 2534,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 2,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 2538,
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 2538,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 2538,
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 2538,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 2538,
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 2538,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "address_missing": {
               "true_pairs": 6,
@@ -3431,13 +4355,13 @@
               "missed": 12,
               "miss_rate": 0.02
             },
-            "given_added": {
-              "true_pairs": 19,
+            "city_added": {
+              "true_pairs": 6,
               "missed": 0,
               "miss_rate": 0.0
             },
-            "city_added": {
-              "true_pairs": 6,
+            "given_added": {
+              "true_pairs": 19,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -3467,8 +4391,8 @@
               "state_missing": 10,
               "city_missing": 5,
               "dob_added": 4,
-              "given_added": 1,
-              "address_missing": 1
+              "address_missing": 1,
+              "given_added": 1
             }
           },
           "sweep": [
@@ -3672,6 +4596,90 @@
               "under_merge_scored_only": 428
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.64,
+              "over_merge": 96,
+              "under_merge": 454,
+              "mixed_charts": 9,
+              "people_in_mixed_charts": 19,
+              "records_in_mixed_charts": 52,
+              "largest_chart": 12
+            },
+            "10": {
+              "threshold": 0.66,
+              "over_merge": 5,
+              "under_merge": 491,
+              "mixed_charts": 2,
+              "people_in_mixed_charts": 4,
+              "records_in_mixed_charts": 6,
+              "largest_chart": 6
+            },
+            "50": {
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 586,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 586,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 496,
+              "threshold": 0.66,
+              "over_merge": 5,
+              "under_merge": 491,
+              "mixed_charts": 2,
+              "people_in_mixed_charts": 4,
+              "records_in_mixed_charts": 6,
+              "largest_chart": 6
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 541,
+              "threshold": 0.66,
+              "over_merge": 5,
+              "under_merge": 491,
+              "mixed_charts": 2,
+              "people_in_mixed_charts": 4,
+              "records_in_mixed_charts": 6,
+              "largest_chart": 6
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 586,
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 586,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 586,
+              "threshold": 0.68,
+              "over_merge": 0,
+              "under_merge": 586,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 6
+            }
+          },
           "by_condition_at_0.80": {
             "dob_changed": {
               "true_pairs": 334,
@@ -3718,14 +4726,14 @@
               "missed": 721,
               "miss_rate": 0.1917
             },
-            "surname_added": {
-              "true_pairs": 6,
-              "missed": 1,
-              "miss_rate": 0.1667
-            },
             "dob_added": {
               "true_pairs": 12,
               "missed": 2,
+              "miss_rate": 0.1667
+            },
+            "surname_added": {
+              "true_pairs": 6,
+              "missed": 1,
               "miss_rate": 0.1667
             },
             "given_missing": {
@@ -4000,6 +5008,90 @@
               "under_merge_scored_only": 86
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.5,
+              "over_merge": 2,
+              "under_merge": 232,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "10": {
+              "threshold": 0.5,
+              "over_merge": 2,
+              "under_merge": 232,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "50": {
+              "threshold": 0.5,
+              "over_merge": 2,
+              "under_merge": 232,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "100": {
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 301,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 234,
+              "threshold": 0.5,
+              "over_merge": 2,
+              "under_merge": 232,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 252,
+              "threshold": 0.5,
+              "over_merge": 2,
+              "under_merge": 232,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 301,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 301,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 301,
+              "threshold": 0.62,
+              "over_merge": 0,
+              "under_merge": 301,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
           "by_condition_at_0.80": {
             "dob_transposed": {
               "true_pairs": 21,
@@ -4051,13 +5143,13 @@
               "missed": 21,
               "miss_rate": 0.2471
             },
-            "no_condition": {
-              "true_pairs": 218,
+            "name_change": {
+              "true_pairs": 5,
               "missed": 0,
               "miss_rate": 0.0
             },
-            "name_change": {
-              "true_pairs": 5,
+            "no_condition": {
+              "true_pairs": 218,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -4287,6 +5379,90 @@
               "under_merge_scored_only": 2
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 217,
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 217,
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 217,
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 217,
+              "threshold": 0.7,
+              "over_merge": 0,
+              "under_merge": 217,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
           "by_condition_at_0.80": {
             "dob_typo": {
               "true_pairs": 19,
@@ -4338,13 +5514,13 @@
               "missed": 1,
               "miss_rate": 0.008
             },
-            "no_condition": {
-              "true_pairs": 218,
+            "name_change": {
+              "true_pairs": 5,
               "missed": 0,
               "miss_rate": 0.0
             },
-            "name_change": {
-              "true_pairs": 5,
+            "no_condition": {
+              "true_pairs": 218,
               "missed": 0,
               "miss_rate": 0.0
             }
@@ -4363,8 +5539,8 @@
               "dob_typo": 4,
               "moved": 4,
               "missing_phone": 2,
-              "typo_given": 2,
               "phone_changed": 2,
+              "typo_given": 2,
               "name_change": 1
             }
           },
@@ -4569,6 +5745,90 @@
               "under_merge_scored_only": 93
             }
           },
+          "merged_charts_at_operating_points": {
+            "1": {
+              "threshold": 0.68,
+              "over_merge": 34,
+              "under_merge": 21,
+              "mixed_charts": 7,
+              "people_in_mixed_charts": 16,
+              "records_in_mixed_charts": 28,
+              "largest_chart": 6
+            },
+            "10": {
+              "threshold": 0.7,
+              "over_merge": 8,
+              "under_merge": 29,
+              "mixed_charts": 3,
+              "people_in_mixed_charts": 6,
+              "records_in_mixed_charts": 10,
+              "largest_chart": 4
+            },
+            "50": {
+              "threshold": 0.78,
+              "over_merge": 0,
+              "under_merge": 97,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "threshold": 0.78,
+              "over_merge": 0,
+              "under_merge": 97,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
+          "merged_chart_operating_points": {
+            "1": {
+              "harm_ratio": 1,
+              "cost": 37,
+              "threshold": 0.7,
+              "over_merge": 8,
+              "under_merge": 29,
+              "mixed_charts": 3,
+              "people_in_mixed_charts": 6,
+              "records_in_mixed_charts": 10,
+              "largest_chart": 4
+            },
+            "10": {
+              "harm_ratio": 10,
+              "cost": 86,
+              "threshold": 0.74,
+              "over_merge": 2,
+              "under_merge": 66,
+              "mixed_charts": 1,
+              "people_in_mixed_charts": 2,
+              "records_in_mixed_charts": 3,
+              "largest_chart": 3
+            },
+            "50": {
+              "harm_ratio": 50,
+              "cost": 97,
+              "threshold": 0.78,
+              "over_merge": 0,
+              "under_merge": 97,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            },
+            "100": {
+              "harm_ratio": 100,
+              "cost": 97,
+              "threshold": 0.78,
+              "over_merge": 0,
+              "under_merge": 97,
+              "mixed_charts": 0,
+              "people_in_mixed_charts": 0,
+              "records_in_mixed_charts": 0,
+              "largest_chart": 2
+            }
+          },
           "by_condition_at_0.80": {
             "dob_typo": {
               "true_pairs": 49,
@@ -4635,5 +5895,5 @@
       }
     }
   },
-  "runtime_seconds": 1.7
+  "runtime_seconds": 3.9
 }
