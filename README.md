@@ -255,13 +255,48 @@ variants establishes that unlinked resources represent different people.
 For that reason FHIR CLI reports are volume-only; export a separately
 adjudicated CSV for error rates.
 
+## Linking two systems, not deduplicating one
+
+Everything above matches one file against itself. Two organisations linking
+their records is a different job: each side is already deduplicated, only
+cross-file pairs are questions, and a one-to-one rule becomes available (a
+record in A links to at most one record in B). FEBRL dataset 4 is that case:
+5,000 originals in one file and one corrupted copy of each in the other.
+
+On that file the one-to-one rule looks like it solves the problem. Multi-key
+blocking, harm ratio 1 : 50:
+
+| files | links | threshold | over-merge | under-merge |
+|---|---|---:|---:|---:|
+| every person in both | all links | 0.72 | 0 | 173 |
+| every person in both | **one-to-one** | 0.30 | **0** | **11** |
+| half the people shared | one-to-one | 0.68 | 0 | 45 |
+| a fifth shared | one-to-one | 0.70 | 0 | 27 |
+
+The catch is in the first one-to-one row. It is only that good because every
+record has a true partner, so the best threshold drops to the bottom of the
+grid. Two real systems share some of their people, not all of them. Take that
+0.30 threshold to files that share half their people and the same matcher makes
+**138 wrong links**; at a fifth shared, **324**. With the national identifier
+removed the counts are 148 and 335.
+
+So a threshold tuned on a fully overlapping benchmark is not safe to carry over,
+and the one-to-one rule's benefit shrinks as overlap falls: at a fifth shared it
+is the same operating point as linking without it. The partial-overlap files are
+FEBRL4 with people removed (`partial_overlap` in `sameperson/linkage.py`), not a
+second benchmark.
+
+```bash
+python evals/linkage.py          # ~3s, writes results/linkage.json
+```
+
 ## Run the study
 
 ```bash
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~4s
-python -m pytest tests/ -q       # 55 tests; 7 need the fetched data
+python -m pytest tests/ -q       # 62 tests; 8 need the fetched data
 ```
 
 `results/results.json` holds every number above.

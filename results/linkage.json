@@ -1,0 +1,2641 @@
+{
+  "thresholds": [
+    0.3,
+    0.32,
+    0.34,
+    0.36,
+    0.38,
+    0.4,
+    0.42,
+    0.44,
+    0.46,
+    0.48,
+    0.5,
+    0.52,
+    0.54,
+    0.56,
+    0.58,
+    0.6,
+    0.62,
+    0.64,
+    0.66,
+    0.68,
+    0.7,
+    0.72,
+    0.74,
+    0.76,
+    0.78,
+    0.8,
+    0.82,
+    0.84,
+    0.86,
+    0.88,
+    0.9,
+    0.92,
+    0.94,
+    0.96,
+    0.98
+  ],
+  "runs": {
+    "with_id_shared_100": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 5000,
+      "candidate_pairs": 7726,
+      "blocking_recall": 0.9978,
+      "true_pairs_lost_to_blocking": 11,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 2446,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 2413,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 2359,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 2175,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 1776,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 1443,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 1290,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 1192,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 1122,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 993,
+            "under_merge": 13
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 877,
+            "under_merge": 15
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 718,
+            "under_merge": 15
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 567,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 426,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 268,
+            "under_merge": 26
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 132,
+            "under_merge": 29
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 59,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 19,
+            "under_merge": 51
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 10,
+            "under_merge": 65
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 5,
+            "under_merge": 73
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 3,
+            "under_merge": 107
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 173
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 211
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 235
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 414
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 447
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 503
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 635
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 836
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 937
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 1053
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 1439
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 1961
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 2295
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 2618
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 70,
+            "threshold": 0.64,
+            "over_merge": 19,
+            "under_merge": 51
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 123,
+            "threshold": 0.68,
+            "over_merge": 5,
+            "under_merge": 73
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 173,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 173
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 173,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 173
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 0,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 0,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 0,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 0,
+            "under_merge": 13
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 0,
+            "under_merge": 15
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 0,
+            "under_merge": 15
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 0,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 0,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 0,
+            "under_merge": 26
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 0,
+            "under_merge": 29
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 0,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 0,
+            "under_merge": 51
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 0,
+            "under_merge": 65
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 0,
+            "under_merge": 73
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 107
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 173
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 211
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 235
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 414
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 447
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 503
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 635
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 836
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 937
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 1053
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 1439
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 1961
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 2295
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 2618
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 11,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 11,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 11,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 11
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 11,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 11
+          }
+        }
+      },
+      "records": [
+        5000,
+        5000
+      ]
+    },
+    "with_id_shared_50": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 2500,
+      "candidate_pairs": 4033,
+      "blocking_recall": 0.9968,
+      "true_pairs_lost_to_blocking": 8,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 1375,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 1357,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 1324,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 1225,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 996,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 804,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 720,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 663,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 625,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 541,
+            "under_merge": 9
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 471,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 399,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 316,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 245,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 154,
+            "under_merge": 20
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 76,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 35,
+            "under_merge": 24
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 10,
+            "under_merge": 31
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 5,
+            "under_merge": 41
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 3,
+            "under_merge": 45
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 2,
+            "under_merge": 64
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 100
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 133
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 208
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 224
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 243
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 315
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 420
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 462
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 509
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 687
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 959
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 1134
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 1301
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 41,
+            "threshold": 0.64,
+            "over_merge": 10,
+            "under_merge": 31
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 75,
+            "threshold": 0.68,
+            "over_merge": 3,
+            "under_merge": 45
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 100,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 100
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 100,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 100
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 138,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 136,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 133,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 123,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 108,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 89,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 81,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 73,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 73,
+            "under_merge": 8
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 65,
+            "under_merge": 9
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 59,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 44,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 37,
+            "under_merge": 11
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 23,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 11,
+            "under_merge": 20
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 7,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 4,
+            "under_merge": 24
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 1,
+            "under_merge": 31
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 1,
+            "under_merge": 41
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 0,
+            "under_merge": 45
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 64
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 100
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 133
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 208
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 224
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 243
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 315
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 420
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 462
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 509
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 687
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 959
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 1134
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 1301
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 28,
+            "threshold": 0.62,
+            "over_merge": 4,
+            "under_merge": 24
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 41,
+            "threshold": 0.64,
+            "over_merge": 1,
+            "under_merge": 31
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 45,
+            "threshold": 0.68,
+            "over_merge": 0,
+            "under_merge": 45
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 45,
+            "threshold": 0.68,
+            "over_merge": 0,
+            "under_merge": 45
+          }
+        }
+      },
+      "records": [
+        3750,
+        3750
+      ],
+      "one_to_one_at_full_overlap_threshold": {
+        "threshold": 0.3,
+        "over_merge": 138,
+        "under_merge": 8
+      }
+    },
+    "with_id_shared_20": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 1000,
+      "candidate_pairs": 2006,
+      "blocking_recall": 0.996,
+      "true_pairs_lost_to_blocking": 4,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 893,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 881,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 864,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 792,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 652,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 532,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 469,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 435,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 410,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 354,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 311,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 260,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 210,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 162,
+            "under_merge": 9
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 100,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 46,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 19,
+            "under_merge": 13
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 5,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 3,
+            "under_merge": 21
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 1,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 42
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 50
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 58
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 96
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 104
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 114
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 143
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 177
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 190
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 208
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 278
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 397
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 453
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 510
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 21,
+            "threshold": 0.64,
+            "over_merge": 5,
+            "under_merge": 16
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 324,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 322,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 319,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 303,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 255,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 219,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 198,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 188,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 183,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 164,
+            "under_merge": 4
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 144,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 120,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 100,
+            "under_merge": 5
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 78,
+            "under_merge": 9
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 46,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 26,
+            "under_merge": 12
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 11,
+            "under_merge": 13
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 3,
+            "under_merge": 16
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 3,
+            "under_merge": 21
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 1,
+            "under_merge": 22
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 42
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 50
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 58
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 96
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 104
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 114
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 143
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 177
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 190
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 208
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 278
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 397
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 453
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 510
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 19,
+            "threshold": 0.64,
+            "over_merge": 3,
+            "under_merge": 16
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 27,
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 27
+          }
+        }
+      },
+      "records": [
+        3000,
+        3000
+      ],
+      "one_to_one_at_full_overlap_threshold": {
+        "threshold": 0.3,
+        "over_merge": 324,
+        "under_merge": 4
+      }
+    },
+    "no_id_shared_100": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 5000,
+      "candidate_pairs": 7591,
+      "blocking_recall": 0.9708,
+      "true_pairs_lost_to_blocking": 146,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 2532,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 2440,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 2412,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 2358,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 2159,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 1779,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 1456,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 1297,
+            "under_merge": 147
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 1203,
+            "under_merge": 148
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 1136,
+            "under_merge": 155
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 1038,
+            "under_merge": 156
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 907,
+            "under_merge": 157
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 778,
+            "under_merge": 162
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 630,
+            "under_merge": 166
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 496,
+            "under_merge": 231
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 358,
+            "under_merge": 243
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 194,
+            "under_merge": 251
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 102,
+            "under_merge": 259
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 44,
+            "under_merge": 279
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 19,
+            "under_merge": 367
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 9,
+            "under_merge": 457
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 6,
+            "under_merge": 482
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 3,
+            "under_merge": 516
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 1,
+            "under_merge": 569
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 671
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 809
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 866
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 933
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 1029
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 1227
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 1794
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 1928
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 2061
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 2191
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 2579
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 323,
+            "threshold": 0.66,
+            "over_merge": 44,
+            "under_merge": 279
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 542,
+            "threshold": 0.72,
+            "over_merge": 6,
+            "under_merge": 482
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 619,
+            "threshold": 0.76,
+            "over_merge": 1,
+            "under_merge": 569
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 669,
+            "threshold": 0.76,
+            "over_merge": 1,
+            "under_merge": 569
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 0,
+            "under_merge": 147
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 0,
+            "under_merge": 148
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 0,
+            "under_merge": 155
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 0,
+            "under_merge": 156
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 0,
+            "under_merge": 157
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 0,
+            "under_merge": 162
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 0,
+            "under_merge": 166
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 0,
+            "under_merge": 231
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 0,
+            "under_merge": 243
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 0,
+            "under_merge": 251
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 0,
+            "under_merge": 259
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 0,
+            "under_merge": 279
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 0,
+            "under_merge": 367
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 0,
+            "under_merge": 457
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 482
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 516
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 569
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 671
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 809
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 866
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 933
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 1029
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 1227
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 1794
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 1928
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 2061
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 2191
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 2579
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 146,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 146,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 146,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 146
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 146,
+            "threshold": 0.3,
+            "over_merge": 0,
+            "under_merge": 146
+          }
+        }
+      },
+      "records": [
+        5000,
+        5000
+      ]
+    },
+    "no_id_shared_50": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 2500,
+      "candidate_pairs": 3966,
+      "blocking_recall": 0.97,
+      "true_pairs_lost_to_blocking": 75,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 1423,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 1371,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 1356,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 1322,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 1214,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 999,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 814,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 724,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 668,
+            "under_merge": 75
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 629,
+            "under_merge": 79
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 568,
+            "under_merge": 79
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 489,
+            "under_merge": 80
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 428,
+            "under_merge": 82
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 351,
+            "under_merge": 85
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 277,
+            "under_merge": 123
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 205,
+            "under_merge": 129
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 107,
+            "under_merge": 135
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 62,
+            "under_merge": 139
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 26,
+            "under_merge": 151
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 10,
+            "under_merge": 190
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 5,
+            "under_merge": 225
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 3,
+            "under_merge": 236
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 2,
+            "under_merge": 252
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 1,
+            "under_merge": 284
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 334
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 410
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 438
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 466
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 510
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 594
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 867
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 939
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 1005
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 1076
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 1272
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 177,
+            "threshold": 0.66,
+            "over_merge": 26,
+            "under_merge": 151
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 266,
+            "threshold": 0.72,
+            "over_merge": 3,
+            "under_merge": 236
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 334,
+            "threshold": 0.76,
+            "over_merge": 1,
+            "under_merge": 284
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 334,
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 334
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 148,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 145,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 143,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 141,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 131,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 116,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 97,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 87,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 79,
+            "under_merge": 76
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 79,
+            "under_merge": 79
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 72,
+            "under_merge": 79
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 66,
+            "under_merge": 80
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 55,
+            "under_merge": 82
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 42,
+            "under_merge": 85
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 37,
+            "under_merge": 123
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 21,
+            "under_merge": 129
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 7,
+            "under_merge": 135
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 7,
+            "under_merge": 139
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 3,
+            "under_merge": 151
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 1,
+            "under_merge": 190
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 1,
+            "under_merge": 225
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 236
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 252
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 284
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 334
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 410
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 438
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 466
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 510
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 594
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 867
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 939
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 1005
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 1076
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 1272
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 127,
+            "threshold": 0.56,
+            "over_merge": 42,
+            "under_merge": 85
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 181,
+            "threshold": 0.66,
+            "over_merge": 3,
+            "under_merge": 151
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 236,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 236
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 236,
+            "threshold": 0.72,
+            "over_merge": 0,
+            "under_merge": 236
+          }
+        }
+      },
+      "records": [
+        3750,
+        3750
+      ],
+      "one_to_one_at_full_overlap_threshold": {
+        "threshold": 0.3,
+        "over_merge": 148,
+        "under_merge": 76
+      }
+    },
+    "no_id_shared_20": {
+      "mode": "multi",
+      "naive_comparators": false,
+      "true_pairs": 1000,
+      "candidate_pairs": 1976,
+      "blocking_recall": 0.966,
+      "true_pairs_lost_to_blocking": 34,
+      "all_links": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 923,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 893,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 880,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 862,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 786,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 655,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 540,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 473,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 437,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 413,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 370,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 326,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 280,
+            "under_merge": 37
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 227,
+            "under_merge": 39
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 182,
+            "under_merge": 53
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 135,
+            "under_merge": 56
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 63,
+            "under_merge": 59
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 36,
+            "under_merge": 61
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 14,
+            "under_merge": 66
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 5,
+            "under_merge": 84
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 2,
+            "under_merge": 102
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 1,
+            "under_merge": 108
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 131
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 145
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 170
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 182
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 194
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 213
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 237
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 362
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 394
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 414
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 441
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 506
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 80,
+            "threshold": 0.66,
+            "over_merge": 14,
+            "under_merge": 66
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 118,
+            "threshold": 0.72,
+            "over_merge": 1,
+            "under_merge": 108
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 118,
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 118,
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          }
+        }
+      },
+      "one_to_one": {
+        "sweep": [
+          {
+            "threshold": 0.3,
+            "over_merge": 335,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.32,
+            "over_merge": 326,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.34,
+            "over_merge": 324,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.36,
+            "over_merge": 320,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.38,
+            "over_merge": 304,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.4,
+            "over_merge": 257,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.42,
+            "over_merge": 222,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.44,
+            "over_merge": 200,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.46,
+            "over_merge": 189,
+            "under_merge": 34
+          },
+          {
+            "threshold": 0.48,
+            "over_merge": 185,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.5,
+            "over_merge": 170,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.52,
+            "over_merge": 154,
+            "under_merge": 36
+          },
+          {
+            "threshold": 0.54,
+            "over_merge": 132,
+            "under_merge": 37
+          },
+          {
+            "threshold": 0.56,
+            "over_merge": 109,
+            "under_merge": 39
+          },
+          {
+            "threshold": 0.58,
+            "over_merge": 92,
+            "under_merge": 53
+          },
+          {
+            "threshold": 0.6,
+            "over_merge": 66,
+            "under_merge": 56
+          },
+          {
+            "threshold": 0.62,
+            "over_merge": 32,
+            "under_merge": 59
+          },
+          {
+            "threshold": 0.64,
+            "over_merge": 18,
+            "under_merge": 61
+          },
+          {
+            "threshold": 0.66,
+            "over_merge": 9,
+            "under_merge": 66
+          },
+          {
+            "threshold": 0.68,
+            "over_merge": 3,
+            "under_merge": 84
+          },
+          {
+            "threshold": 0.7,
+            "over_merge": 2,
+            "under_merge": 102
+          },
+          {
+            "threshold": 0.72,
+            "over_merge": 1,
+            "under_merge": 108
+          },
+          {
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          {
+            "threshold": 0.76,
+            "over_merge": 0,
+            "under_merge": 131
+          },
+          {
+            "threshold": 0.78,
+            "over_merge": 0,
+            "under_merge": 145
+          },
+          {
+            "threshold": 0.8,
+            "over_merge": 0,
+            "under_merge": 170
+          },
+          {
+            "threshold": 0.82,
+            "over_merge": 0,
+            "under_merge": 182
+          },
+          {
+            "threshold": 0.84,
+            "over_merge": 0,
+            "under_merge": 194
+          },
+          {
+            "threshold": 0.86,
+            "over_merge": 0,
+            "under_merge": 213
+          },
+          {
+            "threshold": 0.88,
+            "over_merge": 0,
+            "under_merge": 237
+          },
+          {
+            "threshold": 0.9,
+            "over_merge": 0,
+            "under_merge": 362
+          },
+          {
+            "threshold": 0.92,
+            "over_merge": 0,
+            "under_merge": 394
+          },
+          {
+            "threshold": 0.94,
+            "over_merge": 0,
+            "under_merge": 414
+          },
+          {
+            "threshold": 0.96,
+            "over_merge": 0,
+            "under_merge": 441
+          },
+          {
+            "threshold": 0.98,
+            "over_merge": 0,
+            "under_merge": 506
+          }
+        ],
+        "operating_points": {
+          "1": {
+            "harm_ratio": 1,
+            "cost": 75,
+            "threshold": 0.66,
+            "over_merge": 9,
+            "under_merge": 66
+          },
+          "10": {
+            "harm_ratio": 10,
+            "cost": 114,
+            "threshold": 0.68,
+            "over_merge": 3,
+            "under_merge": 84
+          },
+          "50": {
+            "harm_ratio": 50,
+            "cost": 118,
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          },
+          "100": {
+            "harm_ratio": 100,
+            "cost": 118,
+            "threshold": 0.74,
+            "over_merge": 0,
+            "under_merge": 118
+          }
+        }
+      },
+      "records": [
+        3000,
+        3000
+      ],
+      "one_to_one_at_full_overlap_threshold": {
+        "threshold": 0.3,
+        "over_merge": 335,
+        "under_merge": 34
+      }
+    }
+  }
+}
