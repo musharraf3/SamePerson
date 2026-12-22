@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from .adapter import from_csv, from_fhir_bundle
+from .adapter import from_csv, from_fhir_bundle, has_ground_truth
 from .generate import build
 from .harm import (by_condition, label_pairs, review_band, sweep,
                    threshold_for_harm_ratio)
@@ -16,7 +16,7 @@ THRESHOLDS = [round(0.50 + 0.02 * i, 2) for i in range(26)]
 
 def _load(args) -> list:
     if args.csv:
-        return from_csv(args.csv)
+        return from_csv(args.csv, truth_column=args.truth)
     if args.fhir:
         return from_fhir_bundle(args.fhir)
     return build(args.people, args.dup_rate)
@@ -40,13 +40,21 @@ def main(argv=None) -> int:
     p.add_argument("--band", nargs=2, type=float, default=(0.72, 0.88),
                    metavar=("LOW", "HIGH"),
                    help="score range routed to human review")
+    p.add_argument("--truth", metavar="COLUMN",
+                   help="CSV column holding the adjudicated person id (default: "
+                        "person_id, PERSON_ID or truth_id if present)")
     p.add_argument("--json", action="store_true", help="emit JSON")
     args = p.parse_args(argv)
+    if args.truth and not args.csv:
+        p.error("--truth applies to --csv input")
 
     records = _load(args)
     if len(records) < 2:
         print("need at least two records", file=sys.stderr)
         return 2
+
+    if not has_ground_truth(records):
+        return _unlabelled_report(records, args)
 
     blk = blocking_report(records, args.blocking)
     labelled = label_pairs(records, score_all(records, args.blocking,
@@ -64,6 +72,11 @@ def main(argv=None) -> int:
         print(json.dumps(report, indent=2))
         return 0
 
+    if args.fhir:
+        print("ground truth here is only what the bundle states: name variants of one "
+              "Patient,\nand Patients joined by Patient.link. Two unlinked Patient "
+              "resources for the\nsame person count as different people, so a match "
+              "between them shows as an\nover-merge.\n")
     print(f"records {len(records)}   true pairs {blk['true_pairs']}   "
           f"candidate pairs {blk['candidate_pairs']}")
     print(f"blocking ({args.blocking}) recall {blk['blocking_recall']:.4f}  "
@@ -93,6 +106,38 @@ def main(argv=None) -> int:
     print("\nNo single accuracy figure is reported. The two errors are not "
           "the same error,\nand collapsing them chooses who gets harmed "
           "without saying so.")
+    return 0
+
+
+NO_TRUTH = (
+    "No ground truth in this input: no two records are marked as the same "
+    "person.\nWithout that, over-merges and under-merges cannot be counted, so "
+    "none are shown.\nEvery match would otherwise count as an over-merge, "
+    "including the genuine\nduplicates. For a CSV, pass --truth COLUMN with the "
+    "adjudicated person id.")
+
+
+def _unlabelled_report(records, args) -> int:
+    """What the matcher would do, with no claim about whether it is right."""
+    scored = score_all(records, args.blocking, args.naive)
+    low, high = args.band
+    at = {f"{t:.2f}": sum(1 for *_x, s in scored if s >= t)
+          for t in (0.6, 0.7, 0.8, 0.9)}
+    in_band = sum(1 for *_x, s in scored if low <= s < high)
+    if args.json:
+        print(json.dumps({"ground_truth": False, "records": len(records),
+                          "candidate_pairs": len(scored),
+                          "pairs_at_or_above": at,
+                          "review_band": {"low": low, "high": high,
+                                          "pairs_in_band": in_band}}, indent=2))
+        return 0
+    print(NO_TRUTH)
+    print(f"\nrecords {len(records)}   candidate pairs ({args.blocking} blocking) "
+          f"{len(scored)}")
+    print("pairs the matcher would link, by threshold:")
+    for t, n in at.items():
+        print(f"  {t}  {n}")
+    print(f"review band {low}-{high}: {in_band} pairs would be held for a human")
     return 0
 
 

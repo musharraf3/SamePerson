@@ -200,12 +200,23 @@ It has no runtime dependencies and needs Python 3.10 or newer.
 
 CSV columns are auto-detected, including Synthea's `patients.csv` spellings.
 
+Over- and under-merges can only be counted against adjudicated pairs. If the
+CSV has a column saying which records are the same person, name it with
+`--truth COLUMN` (`person_id`, `PERSON_ID` and `truth_id` are found without
+it). With no such column, every record would be its own person and every
+genuine duplicate the matcher found would be scored as an over-merge, so the
+command prints no error counts at all. It says there is no ground truth and
+shows only how many pairs it would link at each threshold and how many would
+land in the review band.
+
 The FHIR reader does one thing worth knowing about: `Patient.name` is a list, and
 a previous name is often still present with `use="old"`. That is precisely what a
 matcher needs when a surname has changed, and precisely what a flattened CSV
 export of the same bundle drops. `from_fhir_bundle` emits one record per name
 variant under the same person id, so someone who married stays reachable under
-both.
+both. Patients joined by `Patient.link` also count as one person. Two unlinked
+Patient resources for the same human still count as two people, and the report
+says so when it reads a bundle.
 
 ## Run the study
 

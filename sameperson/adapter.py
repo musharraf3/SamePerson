@@ -64,8 +64,25 @@ def _iso_date(v: str) -> str:
     return v[:10]
 
 
-def from_csv(path: str, mapping: dict | None = None) -> list[Record]:
+def has_ground_truth(records: list[Record]) -> bool:
+    """True when at least two records are marked as the same person.
+
+    A real extract usually carries no adjudicated pairs: every record is then
+    its own person, every match the scorer finds counts as an over-merge, and
+    the report would be confidently wrong. Callers check this first."""
+    seen: set[str] = set()
+    for r in records:
+        if r.person_id in seen:
+            return True
+        seen.add(r.person_id)
+    return False
+
+
+def from_csv(path: str, mapping: dict | None = None,
+             truth_column: str | None = None) -> list[Record]:
     m = {**DEFAULT_MAP, **(mapping or {})}
+    if truth_column:
+        m["person_id"] = (truth_column,)
     out = []
     with open(path, newline="", encoding="utf-8") as fh:
         for i, raw in enumerate(csv.DictReader(fh)):
@@ -110,21 +127,44 @@ def _phone(p: dict) -> str:
 def from_fhir_bundle(path: str) -> list[Record]:
     """One record per name variant on each Patient, so an 'old' name stays
     reachable. Every variant carries the same person_id, because FHIR already
-    told us they are the same person."""
+    told us they are the same person, and so do Patients joined by
+    Patient.link."""
     with open(path, encoding="utf-8") as fh:
         bundle = json.load(fh)
+    patients = [e.get("resource", {}) for e in bundle.get("entry", []) or []
+                if (e.get("resource") or {}).get("resourceType") == "Patient"]
+
+    # Patient.link joins resources for the same individual (replaced-by,
+    # replaces, refer, seealso). Treat linked resources as one person, so a
+    # duplicate the source system already adjudicated is ground truth rather
+    # than an over-merge.
+    parent: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for res in patients:
+        for link in res.get("link", []) or []:
+            ref = ((link.get("other") or {}).get("reference") or "").split("/")[-1]
+            if ref and res.get("id"):
+                ra, rb = find(res["id"]), find(ref)
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+
     out = []
-    for entry in bundle.get("entry", []) or []:
-        res = entry.get("resource", {})
-        if res.get("resourceType") != "Patient":
-            continue
-        pid = res.get("id", "")
+    for res in patients:
+        rid = res.get("id", "")
+        pid = find(rid) if rid else rid
         names = res.get("name", []) or [{}]
         street, city, state, postal = _addresses(res)
         for j, nm in enumerate(names):
             given = " ".join(nm.get("given", []) or [])
             out.append(Record(
-                record_id=f"{pid}#{j}",
+                record_id=f"{rid}#{j}",
                 person_id=pid,
                 given=given,
                 surname=nm.get("family", ""),
