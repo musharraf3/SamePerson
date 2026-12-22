@@ -74,6 +74,7 @@ class Record:
     phone: str
     identifier: str = ""
     conditions: list[str] = field(default_factory=list)
+    truth_known: bool = True   # supplied adjudication, not inferred from duplicates
 
     def as_dict(self) -> dict:
         return asdict(self)

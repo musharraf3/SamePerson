@@ -64,20 +64,32 @@ def _iso_date(v: str) -> str:
     return v[:10]
 
 
-def from_csv(path: str, mapping: dict | None = None) -> list[Record]:
+def has_ground_truth(records: list[Record]) -> bool:
+    """Complete caller-supplied labels, even when every person is unique.
+
+    One known duplicate is not evidence that the remaining pairs are
+    adjudicated. Missing CSV cells and ordinary FHIR bundles must not be
+    treated as known negative examples.
+    """
+    return bool(records) and all(r.truth_known for r in records)
+
+
+def from_csv(path: str, mapping: dict | None = None,
+             truth_column: str | None = None) -> list[Record]:
     m = {**DEFAULT_MAP, **(mapping or {})}
+    if truth_column:
+        m["person_id"] = (truth_column,)
     out = []
     with open(path, newline="", encoding="utf-8") as fh:
         for i, raw in enumerate(csv.DictReader(fh)):
             row = _normalise_header(raw)
             rid = _pick(row, m["record_id"]) or f"csv{i:06d}"
+            truth = _pick(row, m["person_id"])
             out.append(Record(
                 record_id=rid,
-                # No ground truth in a real extract. The person_id defaults to
-                # the record id, which means every record is its own person
-                # until the matcher says otherwise. Supply a truth column only
-                # if you actually have adjudicated pairs.
-                person_id=_pick(row, m["person_id"]) or rid,
+                # An opaque fallback keeps record IDs usable, not adjudicated.
+                person_id=truth or rid,
+                truth_known=bool(truth),
                 given=_pick(row, m["given"]),
                 surname=_pick(row, m["surname"]),
                 dob=_iso_date(_pick(row, m["dob"])),
@@ -110,22 +122,49 @@ def _phone(p: dict) -> str:
 def from_fhir_bundle(path: str) -> list[Record]:
     """One record per name variant on each Patient, so an 'old' name stays
     reachable. Every variant carries the same person_id, because FHIR already
-    told us they are the same person."""
+    told us they are the same person, and so do Patients joined by
+    Patient.link."""
     with open(path, encoding="utf-8") as fh:
         bundle = json.load(fh)
+    patients = [e.get("resource", {}) for e in bundle.get("entry", []) or []
+                if (e.get("resource") or {}).get("resourceType") == "Patient"]
+
+    # Preserve source-declared positive relationships, not complete truth.
+    # Only relative Patient/<id> links inside this bundle are resolvable
+    # unambiguously here; do not collapse a RelatedPerson or external id.
+    patient_ids = {p.get("id") for p in patients if p.get("id")}
+    parent: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for res in patients:
+        for link in res.get("link", []) or []:
+            reference = (link.get("other") or {}).get("reference") or ""
+            ref = reference.removeprefix("Patient/") if reference.startswith("Patient/") else ""
+            if ref in patient_ids and res.get("id"):
+                ra, rb = find(res["id"]), find(ref)
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+
     out = []
-    for entry in bundle.get("entry", []) or []:
-        res = entry.get("resource", {})
-        if res.get("resourceType") != "Patient":
-            continue
-        pid = res.get("id", "")
+    for res in patients:
+        rid = res.get("id", "")
+        pid = find(rid) if rid else rid
         names = res.get("name", []) or [{}]
         street, city, state, postal = _addresses(res)
         for j, nm in enumerate(names):
             given = " ".join(nm.get("given", []) or [])
             out.append(Record(
-                record_id=f"{pid}#{j}",
+                record_id=f"{rid}#{j}",
                 person_id=pid,
+                # Links/name variants provide positive relationships only;
+                # absence of a link does not establish a negative pair.
+                truth_known=False,
                 given=given,
                 surname=nm.get("family", ""),
                 dob=(res.get("birthDate") or "")[:10],
