@@ -264,27 +264,35 @@ record in A links to at most one record in B). FEBRL dataset 4 is that case:
 5,000 originals in one file and one corrupted copy of each in the other.
 
 On that file the one-to-one rule looks like it solves the problem. Multi-key
-blocking, harm ratio 1 : 50:
+blocking, harm ratio 1 : 50; over/under-merge counts are wrong/missed
+record pairs, not distinct people:
 
 | files | links | threshold | over-merge | under-merge |
 |---|---|---:|---:|---:|
 | every person in both | all links | 0.72 | 0 | 173 |
 | every person in both | **one-to-one** | 0.30 | **0** | **11** |
-| half the people shared | one-to-one | 0.68 | 0 | 45 |
-| a fifth shared | one-to-one | 0.70 | 0 | 27 |
+| 50% union overlap | one-to-one | 0.68 | 0 | 45 |
+| 20% union overlap | one-to-one | 0.70 | 0 | 27 |
 
-The catch is in the first one-to-one row. It is only that good because every
-record has a true partner, so the best threshold drops to the bottom of the
-grid. Two real systems share some of their people, not all of them. Take that
-0.30 threshold to files that share half their people and the same matcher makes
-**138 wrong links**; at a fifth shared, **324**. With the national identifier
+The catch is in the first one-to-one row. On this fully overlapping synthetic
+benchmark every record has a true partner and the best threshold is at the
+bottom of the tested grid. Greedy one-to-one assignment is not guaranteed to
+select that true partner. At 50% union overlap, carrying this 0.30 threshold
+makes **138 wrong links**; at 20% union overlap, **324**. With the national identifier
 removed the counts are 148 and 335.
 
 So a threshold tuned on a fully overlapping benchmark is not safe to carry over,
-and the one-to-one rule's benefit shrinks as overlap falls: at a fifth shared it
+and the one-to-one rule's benefit shrinks as overlap falls: at 20% union overlap it
 is the same operating point as linking without it. The partial-overlap files are
 FEBRL4 with people removed (`partial_overlap` in `sameperson/linkage.py`), not a
-second benchmark.
+second benchmark. Here the 50% and 20% labels denote intersection as a share
+of the union (Jaccard overlap): 2,500 shared of 5,000 total with 3,750 records
+in each retained file, and 1,000 shared of 5,000 total with 3,000 records in
+each retained file. Relative to either retained file the corresponding shares
+are 66.7% and 33.3%. These are not half/fifth coverage of each file.
+Cross-file candidate scoring permits equal local IDs in different systems,
+but each file must have unique nonempty record IDs. Error rates require
+complete labels on both sides; no shared true pairs makes blocking recall N/A.
 
 ```bash
 python evals/linkage.py          # ~3s, writes results/linkage.json
@@ -296,7 +304,7 @@ python evals/linkage.py          # ~3s, writes results/linkage.json
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~4s
-python -m pytest tests/ -q       # 62 tests; 8 need the fetched data
+python -m pytest tests/ -q       # 66 tests; 8 need the fetched data
 ```
 
 `results/results.json` holds every number above.

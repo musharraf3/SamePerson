@@ -5,9 +5,10 @@
     python evals/linkage.py
 
 File A holds 5,000 originals, file B one corrupted copy of each. Every
-person is in both files, which is the one case where a one-to-one
-constraint cannot hurt. The partial-overlap rows keep the same records but
-drop people so that only 50% or 20% of each file's people are in the other.
+person is in both files, making the constraint consistent with the true
+links, though greedy assignment can still err. The partial-overlap rows keep the same records but
+drop people so that the shared people are 50% or 20% of the original union. Those are
+66.7% and 33.3% of each retained file respectively.
 
 The grid starts at 0.30, lower than evals/run.py, because with the
 one-to-one constraint on full overlap the best threshold sits at the floor

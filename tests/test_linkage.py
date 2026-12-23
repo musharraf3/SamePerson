@@ -88,3 +88,37 @@ def test_febrl4_full_overlap_hides_what_one_to_one_costs_at_partial_overlap():
     row = sweep_links(one_to_one(score_cross(lo, ro)),
                       true_cross_pairs(lo, ro), [op["threshold"]])[0]
     assert row["over_merge"] == 138
+
+
+
+def test_local_record_ids_can_overlap_between_systems():
+    from sameperson.linkage import score_cross
+    from sameperson.score import score_pair
+
+    a = _rec("001", "p1")
+    b = _rec("001", "p2", surname="jones")
+    assert score_cross([a], [b]) == [("001", "001", score_pair(a, b))]
+    assert score_pair(a, b) < score_pair(b, b)
+
+
+def test_duplicate_record_ids_inside_either_file_are_rejected():
+    with pytest.raises(ValueError, match="unique"):
+        cross_candidates([_rec("001", "p1"), _rec("001", "p2")], [_rec("001", "p3")])
+    with pytest.raises(ValueError, match="unique"):
+        cross_candidates([_rec("001", "p3")], [_rec("001", "p1"), _rec("001", "p2")])
+
+
+def test_unknown_truth_does_not_produce_cross_file_error_rates():
+    a = _rec("a1", "p1")
+    a.truth_known = False
+    with pytest.raises(ValueError, match="complete person ground truth"):
+        evaluate([a], [_rec("b1", "p1")], [0.5])
+    report = evaluate([_rec("a1", "p1")], [_rec("b1", "p2")], [0.5])
+    assert report["true_pairs"] == 0 and report["blocking_recall"] is None
+
+
+def test_partial_overlap_requires_a_full_adjudicated_overlap():
+    with pytest.raises(ValueError, match="fully overlapping"):
+        partial_overlap([_rec("a1", "p1")], [_rec("b1", "p2")], 0.5)
+    with pytest.raises(ValueError, match="fraction"):
+        partial_overlap([_rec("a1", "p1")], [_rec("b1", "p1")], 1.1)
