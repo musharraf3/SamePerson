@@ -70,6 +70,26 @@ def load_febrl(name: str = "febrl1",
     that is a policy choice rather than an engineering one.
     """
     fn, _desc = DATASETS[name]
+    return _derive_conditions(_read_file(fn, drop_identifier))
+
+
+def load_febrl4(drop_identifier: bool = False
+                ) -> tuple[list[Record], list[Record]]:
+    """FEBRL dataset 4 as two systems: file A holds 5,000 originals, file B
+    one corrupted copy of each. Every person is in each file exactly once.
+
+    This is the cross-organisation case (two hospitals, a plan and a
+    provider), as opposed to febrl1-3, which are one file deduplicated
+    against itself. Conditions are derived by diffing each B record against
+    its A original, the same way as for the single-file sets.
+    """
+    left = _read_file("dataset4a.csv", drop_identifier)
+    right = _read_file("dataset4b.csv", drop_identifier)
+    _derive_conditions(left + right)
+    return left, right
+
+
+def _read_file(fn: str, drop_identifier: bool) -> list[Record]:
     path = os.path.join(DATA, fn)
     if not os.path.exists(path):
         raise FileNotFoundError(
@@ -94,7 +114,7 @@ def load_febrl(name: str = "febrl1",
                 phone="",                     # not present in FEBRL
                 identifier="" if drop_identifier else r.get("soc_sec_id", ""),
             ))
-    return _derive_conditions(out)
+    return out
 
 
 _FIELDS = ("given", "surname", "dob", "address", "city", "postal",
