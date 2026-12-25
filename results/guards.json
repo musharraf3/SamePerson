@@ -1,0 +1,98 @@
+[
+  {
+    "dataset": "febrl2",
+    "threshold": 0.62,
+    "plain": {
+      "threshold": 0.62,
+      "over_merge": 45,
+      "under_merge": 13,
+      "mixed_charts": 23,
+      "people_in_mixed_charts": 46,
+      "records_in_mixed_charts": 59,
+      "largest_chart": 8
+    },
+    "guarded": {
+      "threshold": 0.62,
+      "over_merge": 0,
+      "under_merge": 249,
+      "mixed_charts": 0,
+      "people_in_mixed_charts": 0,
+      "records_in_mixed_charts": 0,
+      "largest_chart": 6,
+      "links_refused": 252,
+      "links_refused_same_person": 224
+    }
+  },
+  {
+    "dataset": "febrl3",
+    "threshold": 0.62,
+    "plain": {
+      "threshold": 0.62,
+      "over_merge": 37,
+      "under_merge": 53,
+      "mixed_charts": 3,
+      "people_in_mixed_charts": 7,
+      "records_in_mixed_charts": 18,
+      "largest_chart": 11
+    },
+    "guarded": {
+      "threshold": 0.62,
+      "over_merge": 0,
+      "under_merge": 966,
+      "mixed_charts": 0,
+      "people_in_mixed_charts": 0,
+      "records_in_mixed_charts": 0,
+      "largest_chart": 6,
+      "links_refused": 875,
+      "links_refused_same_person": 865
+    }
+  },
+  {
+    "dataset": "febrl3",
+    "threshold": 0.66,
+    "plain": {
+      "threshold": 0.66,
+      "over_merge": 0,
+      "under_merge": 131,
+      "mixed_charts": 0,
+      "people_in_mixed_charts": 0,
+      "records_in_mixed_charts": 0,
+      "largest_chart": 6
+    },
+    "guarded": {
+      "threshold": 0.66,
+      "over_merge": 0,
+      "under_merge": 1006,
+      "mixed_charts": 0,
+      "people_in_mixed_charts": 0,
+      "records_in_mixed_charts": 0,
+      "largest_chart": 6,
+      "links_refused": 820,
+      "links_refused_same_person": 820
+    }
+  },
+  {
+    "dataset": "febrl3_no_id",
+    "threshold": 0.64,
+    "plain": {
+      "threshold": 0.64,
+      "over_merge": 96,
+      "under_merge": 454,
+      "mixed_charts": 9,
+      "people_in_mixed_charts": 19,
+      "records_in_mixed_charts": 52,
+      "largest_chart": 12
+    },
+    "guarded": {
+      "threshold": 0.64,
+      "over_merge": 96,
+      "under_merge": 454,
+      "mixed_charts": 9,
+      "people_in_mixed_charts": 19,
+      "records_in_mixed_charts": 52,
+      "largest_chart": 12,
+      "links_refused": 0,
+      "links_refused_same_person": 0
+    }
+  }
+]

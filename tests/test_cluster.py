@@ -6,7 +6,8 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sameperson.cluster import chart_errors, chart_sweep, merge  # noqa: E402
+from sameperson.cluster import (  # noqa: E402
+    chart_errors, chart_sweep, guarded_chart_errors, guarded_merge, merge)
 from sameperson.generate import Record, build  # noqa: E402
 from sameperson.harm import by_condition, label_pairs  # noqa: E402
 from sameperson.score import score_all  # noqa: E402
@@ -106,3 +107,57 @@ def test_one_person_in_two_mixed_charts_counts_once():
     assert expected[1]["people_in_mixed_charts"] == 3
     assert [x["people_in_mixed_charts"] for x in expected] == [0, 3, 3]
     assert chart_sweep(recs, scored, thresholds) == expected
+
+
+def _idrecs(*rows):
+    return [Record(record_id=r, person_id=p, given="", surname="", dob="", sex="",
+                   address="", city="", state="", postal="", phone="", identifier=i)
+            for r, p, i in rows]
+
+
+def test_guard_refuses_a_link_between_charts_with_different_identifiers():
+    recs = _idrecs(("a", "p1", "111"), ("b", "p1", "111"),
+                   ("c", "p2", "222"), ("d", "p2", "222"))
+    scored = [("a", "b", 0.9), ("c", "d", 0.9), ("b", "c", 0.85)]
+    charts, refused = guarded_merge(recs, scored, 0.8)
+    assert charts == [["a", "b"], ["c", "d"]]
+    assert refused == [("b", "c")]
+    g = guarded_chart_errors(recs, scored, 0.8)
+    assert g["over_merge"] == 0 and g["links_refused"] == 1
+    assert g["links_refused_same_person"] == 0
+    # Unguarded, the same links put two people in one chart.
+    assert chart_errors(recs, scored, 0.8)["over_merge"] == 4
+
+
+def test_guard_ignores_blank_identifiers():
+    recs = _idrecs(("a", "p1", ""), ("b", "p2", ""), ("c", "p2", "222"))
+    scored = [("a", "b", 0.9), ("b", "c", 0.85)]
+    charts, refused = guarded_merge(recs, scored, 0.8)
+    assert charts == [["a", "b", "c"]] and refused == []
+    assert guarded_chart_errors(recs, scored, 0.8)["over_merge"] == \
+        chart_errors(recs, scored, 0.8)["over_merge"]
+
+
+def test_guard_cost_a_typo_in_one_copy_blocks_a_true_merge():
+    recs = _idrecs(("a", "p1", "111"), ("b", "p1", "117"))
+    g = guarded_chart_errors(recs, [("a", "b", 0.95)], 0.8)
+    assert g["under_merge"] == 1
+    assert g["links_refused"] == 1 and g["links_refused_same_person"] == 1
+
+
+def test_guard_checks_the_whole_chart_not_just_the_pair():
+    # c has no identifier, so c-d alone would pass, but c already sits in a
+    # chart holding 111 and d holds 222.
+    recs = _idrecs(("a", "p1", "111"), ("c", "p1", ""), ("d", "p2", "222"))
+    scored = [("a", "c", 0.9), ("c", "d", 0.85)]
+    charts, refused = guarded_merge(recs, scored, 0.8)
+    assert charts == [["a", "c"], ["d"]] and refused == [("c", "d")]
+
+
+def test_guarded_counts_match_unguarded_when_nothing_is_refused():
+    recs = _idrecs(("a", "p1", "111"), ("b", "p1", "111"), ("c", "p2", ""))
+    scored = [("a", "b", 0.9), ("a", "c", 0.7)]
+    g = guarded_chart_errors(recs, scored, 0.8)
+    u = chart_errors(recs, scored, 0.8)
+    assert {k: g[k] for k in u if k != "threshold"} == \
+        {k: u[k] for k in u if k != "threshold"}

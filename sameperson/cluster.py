@@ -157,3 +157,88 @@ def chart_sweep(records: list[Record], scored: list[tuple[str, str, float]],
             "largest_chart": largest,
         }
     return [out[t] for t in thresholds]
+
+
+
+def guarded_merge(records: list[Record], scored: list[tuple[str, str, float]],
+                  threshold: float, field: str = "identifier",
+                  ) -> tuple[list[list[str]], list[tuple[str, str]]]:
+    """Charts after merging with one guard: never join two charts that each
+    hold a value in `field` when no value is shared between them.
+
+    This is the guard the Limits section names: a production master patient
+    index usually refuses to merge two charts that already disagree on an
+    identifier, and sends the pair to review instead. Links are applied from
+    the highest score down, so a chart's identifiers are fixed by its
+    strongest links before weaker ones are tried. A blank value never blocks
+    anything, so with no identifier on file the guard does nothing at all.
+
+    Returns the charts and the links the guard refused: links at or above the
+    threshold that would have joined two different charts.
+    """
+    value = {r.record_id: getattr(r, field) for r in records}
+    parent = {r: r for r in value}
+    ids: dict[str, set[str]] = {r: ({v} if v else set()) for r, v in value.items()}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    refused: list[tuple[str, str]] = []
+    for a, b, s in sorted(scored, key=lambda p: -p[2]):
+        if s < threshold:
+            break
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            continue
+        if ids[ra] and ids[rb] and not (ids[ra] & ids[rb]):
+            refused.append((a, b))
+            continue
+        parent[ra] = rb
+        ids[rb] |= ids.pop(ra)
+    charts: dict[str, list[str]] = defaultdict(list)
+    for r in value:
+        charts[find(r)].append(r)
+    return sorted((sorted(c) for c in charts.values()), key=lambda c: c[0]), refused
+
+
+def errors_in_charts(records: list[Record], charts: list[list[str]]) -> dict:
+    """The chart_errors counts for an already-merged set of charts."""
+    person = {r.record_id: r.person_id for r in records}
+    true_pairs = sum(_pairs(n) for n in Counter(person.values()).values())
+    linked = same = mixed = records_mixed = 0
+    people_mixed: set[str] = set()
+    for chart in charts:
+        per_person = Counter(person[r] for r in chart)
+        linked += _pairs(len(chart))
+        same += sum(_pairs(n) for n in per_person.values())
+        if len(per_person) > 1:
+            mixed += 1
+            people_mixed.update(per_person)
+            records_mixed += len(chart)
+    return {
+        "over_merge": linked - same,
+        "under_merge": true_pairs - same,
+        "mixed_charts": mixed,
+        "people_in_mixed_charts": len(people_mixed),
+        "records_in_mixed_charts": records_mixed,
+        "largest_chart": max((len(c) for c in charts), default=0),
+    }
+
+
+def guarded_chart_errors(records: list[Record],
+                         scored: list[tuple[str, str, float]],
+                         threshold: float, field: str = "identifier") -> dict:
+    """chart_errors with the identifier guard applied, plus how many links the
+    guard refused and how many of those were truly one person (the guard's own
+    cost: a typo in one copy of the identifier blocks a correct merge)."""
+    charts, refused = guarded_merge(records, scored, threshold, field)
+    person = {r.record_id: r.person_id for r in records}
+    return {
+        "threshold": round(threshold, 3),
+        **errors_in_charts(records, charts),
+        "links_refused": len(refused),
+        "links_refused_same_person": sum(person[a] == person[b] for a, b in refused),
+    }
