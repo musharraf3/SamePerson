@@ -191,6 +191,33 @@ moves from 0.64 to 0.66. Both sets of operating points are in
 `merged_chart_operating_points`), and the command line prints the merged-chart
 counts under the pair counts.
 
+## The guard that stops over-merges, and what it costs
+
+A production master patient index usually adds a guard to plain closure: it will
+not join two charts that already disagree on an identifier, and sends the link to
+review instead. `guarded_merge` in `sameperson/cluster.py` models that guard
+(links applied from the highest score down; a blank identifier never blocks), and
+`python evals/guards.py` runs it against the merged-chart table above:
+
+| dataset | threshold | wrong pairs, plain | wrong pairs, guarded | split pairs, plain | split pairs, guarded | links refused | refused that were one person |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| febrl2 | 0.62 | 45 | 0 | 13 | 249 | 252 | 224 |
+| febrl3 | 0.62 | 37 | 0 | 53 | 966 | 875 | 865 |
+| febrl3 | 0.66 | 0 | 0 | 131 | 1,006 | 820 | 820 |
+| febrl3_no_id | 0.64 | 96 | 96 | 454 | 454 | 0 | 0 |
+
+The guard does remove every over-merge where an identifier is on file. On febrl3
+it pays for 37 wrongly joined pairs with 913 more split pairs, because FEBRL
+corrupts the identifier in many duplicates (894 of them on febrl3, from the table
+below), and a typo in one copy looks exactly like two different people. Of the
+875 links it refused, 865 were the same person: on this benchmark the guard is
+mostly a review queue of correct merges. How well it works depends on how clean
+the identifier is, which this benchmark sets heavier than a real MPI would.
+
+With no identifier, the US case, the guard has nothing to compare and changes
+nothing: the 96 wrong pairs stay. The protection it gives is another thing a
+shared identifier buys.
+
 ## Who the failures land on
 
 Miss rate at 0.80, febrl3 arm C, grouped by what actually differs between the
@@ -304,7 +331,8 @@ python evals/linkage.py          # ~3s, writes results/linkage.json
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~4s
-python -m pytest tests/ -q       # 66 tests; 8 need the fetched data
+python evals/guards.py           # ~3s, the identifier-guard table
+python -m pytest tests/ -q       # 71 tests; 8 need the fetched data
 ```
 
 `results/results.json` holds every number above.
@@ -323,8 +351,9 @@ not a population estimate.
 everything at or above the threshold, which is the simplest way an MPI applies
 decisions and the one where one bad link does the most damage. Production
 systems often add guards (no merge when two records in the same chart disagree
-on an identifier, review when a chart grows past a size); those are not
-modelled, so read the merged-chart over-merges as the unguarded case.
+on an identifier, review when a chart grows past a size). The identifier guard
+is measured in its own section above; the size guard is not modelled, so read
+the merged-chart over-merges as the case without it.
 
 **The field weights are mine.** Arrived at by judgement, not trained on labelled
 pairs. HL7's Identity Matching IG supplies the field set and the idea of graded
