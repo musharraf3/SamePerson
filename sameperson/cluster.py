@@ -28,6 +28,7 @@ counts errors in the merged charts:
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from itertools import groupby
 
 from .generate import Record
 
@@ -170,7 +171,9 @@ def guarded_merge(records: list[Record], scored: list[tuple[str, str, float]],
     index usually refuses to merge two charts that already disagree on an
     identifier, and sends the pair to review instead. Links are applied from
     the highest score down, so a chart's identifiers are fixed by its
-    strongest links before weaker ones are tried. A blank value never blocks
+    strongest links before weaker ones are tried. Equal-score connected
+    components with conflicting known identifiers are held in full rather than
+    arbitrarily choosing which chart gets an ambiguous record. A blank value never blocks
     anything, so with no identifier on file the guard does nothing at all.
 
     Returns the charts and the links the guard refused: links at or above the
@@ -187,17 +190,44 @@ def guarded_merge(records: list[Record], scored: list[tuple[str, str, float]],
         return x
 
     refused: list[tuple[str, str]] = []
-    for a, b, s in sorted(scored, key=lambda p: -p[2]):
-        if s < threshold:
+    ordered = sorted(((min(a, b), max(a, b), s) for a, b, s in scored),
+                     key=lambda p: (-p[2], p[0], p[1]))
+    for score, links in groupby(ordered, key=lambda p: p[2]):
+        if score < threshold:
             break
-        ra, rb = find(a), find(b)
-        if ra == rb:
-            continue
-        if ids[ra] and ids[rb] and not (ids[ra] & ids[rb]):
-            refused.append((a, b))
-            continue
-        parent[ra] = rb
-        ids[rb] |= ids.pop(ra)
+        # Equal scores are simultaneous evidence. A missing-ID chart may be
+        # linked equally strongly to two charts with conflicting identifiers;
+        # do not choose arbitrarily based on input order or record ID.
+        edges = [(a, b, find(a), find(b)) for a, b, _ in links
+                 if find(a) != find(b)]
+        adjacency = defaultdict(set)
+        for _, _, ra, rb in edges:
+            adjacency[ra].add(rb)
+            adjacency[rb].add(ra)
+        blocked = set()
+        seen = set()
+        for root in sorted(adjacency):
+            if root in seen:
+                continue
+            component = set()
+            pending = [root]
+            while pending:
+                current = pending.pop()
+                if current in component:
+                    continue
+                component.add(current)
+                pending.extend(adjacency[current] - component)
+            seen.update(component)
+            if len(set().union(*(ids[r] for r in component))) > 1:
+                blocked.update(component)
+        for a, b, ra, rb in edges:
+            if ra in blocked:
+                refused.append((a, b))
+                continue
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+                ids[rb] |= ids.pop(ra)
     charts: dict[str, list[str]] = defaultdict(list)
     for r in value:
         charts[find(r)].append(r)

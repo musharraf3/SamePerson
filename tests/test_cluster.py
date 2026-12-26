@@ -161,3 +161,13 @@ def test_guarded_counts_match_unguarded_when_nothing_is_refused():
     u = chart_errors(recs, scored, 0.8)
     assert {k: g[k] for k in u if k != "threshold"} == \
         {k: u[k] for k in u if k != "threshold"}
+
+
+def test_equal_score_conflict_is_held_regardless_of_order_or_orientation():
+    recs = _idrecs(("a", "p1", "111"), ("b", "p1", ""),
+                   ("c", "p2", "222"), ("d", "p3", "333"),
+                   ("e", "p3", "333"))
+    edges = [("a", "b", 0.9), ("b", "c", 0.9), ("d", "e", 0.9)]
+    expected = ([["a"], ["b"], ["c"], ["d", "e"]], [("a", "b"), ("b", "c")])
+    assert guarded_merge(recs, edges, 0.8) == expected
+    assert guarded_merge(recs, [(b, a, s) for a, b, s in reversed(edges)], 0.8) == expected
