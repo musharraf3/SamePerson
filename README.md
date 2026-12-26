@@ -329,6 +329,7 @@ python evals/linkage.py          # ~3s, writes results/linkage.json
 
 ```bash
 git clone https://github.com/musharraf3/SamePerson && cd SamePerson
+pip install -e . pytest          # Python 3.10+, no runtime dependencies
 python scripts/fetch_data.py     # once
 python evals/run.py              # ~4s
 python evals/guards.py           # ~3s, the identifier-guard table
@@ -369,6 +370,10 @@ I built the whole thing on a population I generated myself before running it on 
 benchmark somebody else built; the single-key loss came out at 21% on my data and
 33–39% on theirs, which is the difference between a demonstration and a result.
 
+**Tested locally since Dec 22.** GitHub-hosted checks stopped starting on this account on Dec 22, 2026, because of a billing block, so changes merged since then were tested locally, on Python 3.13 only, and not on the 3.10 and 3.12 the workflow lists. On the final tree, all 71 tests
+pass with the FEBRL data fetched, and `evals/run.py`, `evals/linkage.py` and
+`evals/guards.py` reproduce the committed results (only the recorded runtime differs).
+
 ## Data and sources
 
 - **FEBRL** benchmark datasets (Australian National University), redistributed in
@@ -392,5 +397,5 @@ and none was used.
 
 ## License
 
-MIT. Personal project — not affiliated with, endorsed by, or representing any
-employer.
+MIT. This is a personal project. It is not affiliated with, endorsed by, or
+representing any employer.
