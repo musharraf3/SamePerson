@@ -196,7 +196,9 @@ counts under the pair counts.
 A production master patient index usually adds a guard to plain closure: it will
 not join two charts that already disagree on an identifier, and sends the link to
 review instead. `guarded_merge` in `sameperson/cluster.py` models that guard
-(links applied from the highest score down; a blank identifier never blocks), and
+(links applied from the highest score down; equally scored connected components
+with conflicting known identifiers are held together for review, not decided
+by input order; a blank identifier alone never blocks), and
 `python evals/guards.py` runs it against the merged-chart table above:
 
 | dataset | threshold | wrong pairs, plain | wrong pairs, guarded | split pairs, plain | split pairs, guarded | links refused | refused that were one person |
@@ -206,7 +208,7 @@ review instead. `guarded_merge` in `sameperson/cluster.py` models that guard
 | febrl3 | 0.66 | 0 | 0 | 131 | 1,006 | 820 | 820 |
 | febrl3_no_id | 0.64 | 96 | 96 | 454 | 454 | 0 | 0 |
 
-The guard does remove every over-merge where an identifier is on file. On febrl3
+On these benchmark runs, the guard removes every over-merge where an identifier is on file. It is not a guarantee: equal or missing identifiers may still link distinct people. On febrl3
 it pays for 37 wrongly joined pairs with 913 more split pairs, because FEBRL
 corrupts the identifier in many duplicates (894 of them on febrl3, from the table
 below), and a typo in one copy looks exactly like two different people. Of the
